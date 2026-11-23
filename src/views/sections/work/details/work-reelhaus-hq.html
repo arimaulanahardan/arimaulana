@@ -1,0 +1,275 @@
+<section class="section-work-single section-padding">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <!-- Back button & badge. Side by side from sm up; stacked on phones,
+                     where the two would otherwise squeeze each other onto two lines,
+                     so the badge sits on its own row directly above the title. -->
+                <div class="d-flex flex-column flex-sm-row align-items-start align-items-sm-center justify-content-between gap-3 mb-4">
+                    <a href="/work" class="btn btn-outline-secondary d-inline-flex align-items-center gap-2 text-uppercase fs-8">
+                        <i class="ri-arrow-left-line"></i> Back to Works
+                    </a>
+                    <span class="badge bg-linear-1 text-white-keep px-3 py-2 rounded-pill fs-8">AI Video Pipeline</span>
+                </div>
+
+                <h1 class="ds-3 text-dark fw-bold mb-4">Reelhaus HQ: twelve AI agents that turn one recording into a ready to post video</h1>
+                <p class="fs-5 text-300 mb-6">
+                    A short form video agency came to me with a problem of volume. Every account needs research, a script, a recording, an edit, captions, a thumbnail and a posting slot, every day. I built them a content team made of twelve AI agents, each with one job and its own model. You ask for a video, the agents research what is taking off in your niche, write your version of it, brief you, edit the take you record, pack the post kit and tell you when to post. The whole handover happens inside a 3D office you can watch, so you always know who is working and what is waiting for you.
+                </p>
+
+                <!-- Project Meta Details Grid -->
+                <div class="row g-4 py-4 my-4 border-top border-bottom border-800">
+                    <div class="col-6 col-md-3">
+                        <span class="fs-7 text-uppercase text-secondary d-block mb-1">Client</span>
+                        <h6 class="fs-6 text-dark fw-bold mb-0">Short form video agency (Europe)</h6>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <span class="fs-7 text-uppercase text-secondary d-block mb-1">My Role</span>
+                        <h6 class="fs-6 text-dark fw-bold mb-0">Product designer and full stack engineer</h6>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <span class="fs-7 text-uppercase text-secondary d-block mb-1">Scope</span>
+                        <h6 class="fs-6 text-dark fw-bold mb-0">3D office app, agent pipeline, local video toolchain, launch site</h6>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <span class="fs-7 text-uppercase text-secondary d-block mb-1">Tech Stack</span>
+                        <h6 class="fs-6 text-dark fw-bold mb-0">React 19, three.js, React Three Fiber, TypeScript, Tailwind CSS v4, Hono, Node, SQLite, Python, ffmpeg</h6>
+                    </div>
+                </div>
+
+                <!-- Live site. The product itself is in private alpha, so the site is what a visitor can see. -->
+                <div class="d-flex flex-wrap align-items-center gap-3 mb-2">
+                    <a href="https://reelhaus-site.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-gradient d-inline-flex align-items-center">
+                        See the live site <i class="ri-arrow-right-up-line ms-2"></i>
+                    </a>
+                </div>
+                <p class="fs-7 text-300 mb-0">The office on that page is the real 3D scene from the product, not a video. Drag to look around, click a room to step inside, and watch a sample run pass from desk to desk. The product itself is in private alpha.</p>
+
+                <!-- Showcase Image -->
+                <div class="my-6 rounded-4 overflow-hidden shadow-lg border border-800">
+                    <img src="assets/imgs/projects/projects-1/work-reelhaus-hq.webp" alt="Reelhaus HQ: a cutaway 3D office with twelve named agents at their desks, and the relay of twelve steps from Ari starting the run to you approving the post kit" width="1200" height="1200" class="img-fluid w-100 object-fit-cover" style="max-height: 520px;">
+                </div>
+
+                <!-- Case Study Details -->
+                <h3 class="fs-3 text-dark fw-bold mb-3 mt-6">The problem</h3>
+                <p class="text-300 mb-4">
+                    Short form video is a volume game. One video is easy. Thirty videos a month across several accounts, in more than one language, is a production line, and the person in front of the camera ends up doing everything behind it as well.
+                </p>
+                <p class="text-300 mb-4">
+                    The usual answer is to buy six tools and glue them together: one for trends, one for scripts, one for editing, one for captions, one for scheduling, and a spreadsheet to keep track. Every handover between them is manual, nobody can see where a video is stuck, and the bill arrives from six directions.
+                </p>
+                <p class="text-300 mb-4">
+                    So the brief was not "build an AI script writer". It was: take the whole run, from what is trending to a file I can post, and leave me with only the two jobs a machine cannot do, which are standing in front of the camera and saying yes.
+                </p>
+
+                <h3 class="fs-3 text-dark fw-bold mb-3 mt-6">Why a building, and not another dashboard</h3>
+                <p class="text-300 mb-4">
+                    A pipeline of twelve AI agents has a real problem: you cannot see it. Work sits in a queue, something fails quietly, and the only way to find out is to read a log. Most tools answer that with a list of steps and a spinner, which tells you a lot about the system and nothing about your video.
+                </p>
+                <p class="text-300 mb-4">
+                    I gave the pipeline a place instead. Every agent has a desk in a room on one of six floors. When Nova finishes researching and hands the work to Rocco, you watch her walk out of the Research Lab, take the glass lift and deliver it. A status bubble over a desk tells you who is working, and an amber bubble tells you who is waiting for you. One glance replaces a status page.
+                </p>
+                <p class="text-300 mb-4">
+                    It also solves something quieter. People do not trust a black box that spends their money. Watching the work move makes the thing legible, and a tool you can read is a tool you keep using.
+                </p>
+
+                <h4 class="fs-4 text-dark fw-bold mb-3 mt-5">What I built</h4>
+                <ul class="list-unstyled mb-5">
+                    <li class="mb-3 d-flex align-items-start">
+                        <i class="ri-building-2-line text-primary fs-5 me-3 mt-1"></i>
+                        <div>
+                            <span class="text-dark fw-bold">A 3D office you can walk into.</span>
+                            <span class="text-300"> A cutaway building of six floors and eighteen rooms, with a city around it. Drag to look around, click a room to fly in and give that department an order, click a character to see what they are working on.</span>
+                        </div>
+                    </li>
+                    <li class="mb-3 d-flex align-items-start">
+                        <i class="ri-team-line text-primary fs-5 me-3 mt-1"></i>
+                        <div>
+                            <span class="text-dark fw-bold">Twelve agents with one job each.</span>
+                            <span class="text-300"> A researcher, a creative director, a scriptwriter, a studio producer, a video director, a designer, a QA reviewer, a scheduler, a publisher, a lead magnet writer, a funnel specialist and the director who starts the run. Each one runs on the model that suits its job.</span>
+                        </div>
+                    </li>
+                    <li class="mb-3 d-flex align-items-start">
+                        <i class="ri-fire-line text-primary fs-5 me-3 mt-1"></i>
+                        <div>
+                            <span class="text-dark fw-bold">Research that looks at what is working now.</span>
+                            <span class="text-300"> Rising videos are pulled with yt-dlp and a logged out browser, ranked by views per day, and turned into a pattern card: the hook, the beats, the call to action, the caption format and the hashtags. Scripts are rebuilt on that pattern at a similarity band you set, so your version is close enough to work and far enough to be yours.</span>
+                        </div>
+                    </li>
+                    <li class="mb-3 d-flex align-items-start">
+                        <i class="ri-scissors-cut-line text-primary fs-5 me-3 mt-1"></i>
+                        <div>
+                            <span class="text-dark fw-bold">Editing that copies the rhythm, not the content.</span>
+                            <span class="text-300"> A viral short is broken down into an edit template: cut rhythm, punch ins, framing, caption style and music beat. That template is then applied to the take you recorded, with ffmpeg doing the work on your own machine.</span>
+                        </div>
+                    </li>
+                    <li class="mb-3 d-flex align-items-start">
+                        <i class="ri-folder-check-line text-primary fs-5 me-3 mt-1"></i>
+                        <div>
+                            <span class="text-dark fw-bold">A post kit, not a pile of files.</span>
+                            <span class="text-300"> Every run ends in one folder: the finished video, the caption, the hashtags, the thumbnail and the posting slot, with links straight to the upload pages. Accounts can each have their own language, audience, time zone and niche.</span>
+                        </div>
+                    </li>
+                </ul>
+
+                <h3 class="fs-3 text-dark fw-bold mb-3 mt-6">How a run works</h3>
+                <p class="text-300 mb-4">
+                    One run is twelve steps, and it stops twice for you. Step six is your recording, step twelve is your approval. Everything in between happens on its own, and you can watch it move.
+                </p>
+                <figure class="my-5">
+                    <div class="rounded-4 overflow-hidden border border-800">
+                        <img src="assets/imgs/projects/case-studies/reelhaus-hq-relay.webp" alt="The relay of a run: Ari starts it, Nova researches, Rocco picks ideas, Remi writes, Sasha briefs you, you record, Dante edits, Luna captions, Jules checks, Kip picks the slot, Pia packs the kit and you approve, with a progress bar showing the step, the clock and the spend so far" width="1200" height="878" class="img-fluid w-100" loading="lazy" decoding="async">
+                    </div>
+                    <figcaption class="fs-7 text-300 mt-2">The twelve steps of a run, with the two stops where you step in shown in cream.</figcaption>
+                </figure>
+
+                <h3 class="fs-3 text-dark fw-bold mb-3 mt-6">The stack</h3>
+                <p class="text-300 mb-4">
+                    The office is React and three.js through React Three Fiber, driven by one store, so the same scene can be dropped into the launch site without rebuilding it. Behind it a small Hono server on Node runs the agents, keeps every run in SQLite and calls the models through OpenRouter. The video work never goes near a server: it runs on your own machine in Python with ffmpeg, OpenCV, MediaPipe and Whisper.
+                </p>
+                <figure class="my-5">
+                    <div class="arch-diagram stack-diagram rounded-4 border border-800" role="img" aria-label="Reelhaus HQ stack diagram">
+                        <img class="stack-light" src="assets/imgs/projects/case-studies/reelhaus-hq-stack-1240.webp" srcset="assets/imgs/projects/case-studies/reelhaus-hq-stack-1240.webp 1240w, assets/imgs/projects/case-studies/reelhaus-hq-stack.webp 1840w" sizes="(min-width: 992px) 860px, 100vw" alt="Reelhaus HQ stack: you chat, record and approve in the 3D office built with React 19, three.js, React Three Fiber, zustand and Tailwind v4; a run engine on Hono and Node drives twelve agents and stores runs, projects and spend in SQLite in WAL mode; research uses yt-dlp and a logged out browser; a budget guard prices every call before it is sent to the open weight models on OpenRouter, which only ever receive text; video is cut on your own PC with ffmpeg, OpenCV, MediaPipe and Whisper, and handed to you as a post kit" width="1840" height="920" loading="lazy" decoding="async">
+                        <img class="stack-dark" src="assets/imgs/projects/case-studies/reelhaus-hq-stack-dark-1240.webp" srcset="assets/imgs/projects/case-studies/reelhaus-hq-stack-dark-1240.webp 1240w, assets/imgs/projects/case-studies/reelhaus-hq-stack-dark.webp 1840w" sizes="(min-width: 992px) 860px, 100vw" alt="Reelhaus HQ stack: you chat, record and approve in the 3D office built with React 19, three.js, React Three Fiber, zustand and Tailwind v4; a run engine on Hono and Node drives twelve agents and stores runs, projects and spend in SQLite in WAL mode; research uses yt-dlp and a logged out browser; a budget guard prices every call before it is sent to the open weight models on OpenRouter, which only ever receive text; video is cut on your own PC with ffmpeg, OpenCV, MediaPipe and Whisper, and handed to you as a post kit" width="1840" height="920" loading="lazy" decoding="async">
+                    </div>
+                    <figcaption class="fs-7 text-300 mt-2">Blue is what people do, grey is internal. <span class="d-md-none">Swipe sideways to see all of it.</span></figcaption>
+                </figure>
+
+                <h3 class="fs-3 text-dark fw-bold mb-3 mt-6">The hard parts, and how I solved them</h3>
+                <p class="text-300 mb-4">
+                    Wiring twelve agents together is the easy half. The work is in the money, the footage and the machines this has to run on.
+                </p>
+                <ul class="list-unstyled mb-5">
+                    <li class="mb-4 d-flex align-items-start">
+                        <i class="ri-shield-check-line text-primary fs-5 me-3 mt-1"></i>
+                        <div>
+                            <span class="text-dark fw-bold d-block mb-1">Spend that cannot run away.</span>
+                            <span class="text-300">An agent loop that goes wrong is a bill, and the owner finds out the next morning. So every call is priced before it is sent and checked against two caps, one for the whole install and one for a single run. The part that matters is what happens when several agents call at once: each call holds its worst case until its real usage is recorded, so two calls can never both pass the same check on the same remaining balance. The run stops instead of overspending.</span>
+                        </div>
+                    </li>
+                    <li class="mb-4 d-flex align-items-start">
+                        <i class="ri-computer-line text-primary fs-5 me-3 mt-1"></i>
+                        <div>
+                            <span class="text-dark fw-bold d-block mb-1">Footage that never leaves the building.</span>
+                            <span class="text-300">Agencies hold client footage they are not allowed to upload anywhere, which rules out most AI editing tools. Here the analysis and the edit run locally in Python, and only text ever reaches a model: the script, the caption, the idea. Raw takes stay on the machine they were recorded on, which is also why the whole thing costs so little to run.</span>
+                        </div>
+                    </li>
+                    <li class="mb-4 d-flex align-items-start">
+                        <i class="ri-search-eye-line text-primary fs-5 me-3 mt-1"></i>
+                        <div>
+                            <span class="text-dark fw-bold d-block mb-1">Trend research without paid APIs.</span>
+                            <span class="text-300">Social platforms either charge for their data or do not sell it at all. Research is pulled instead from public sources with yt-dlp and a logged out browser, cached per topic and country so the same question does not fetch twice, and if a source goes down the run skips it, notes it and carries on with the rest. Research that stops the entire pipeline because one site changed its markup is not research.</span>
+                        </div>
+                    </li>
+                    <li class="mb-4 d-flex align-items-start">
+                        <i class="ri-cpu-line text-primary fs-5 me-3 mt-1"></i>
+                        <div>
+                            <span class="text-dark fw-bold d-block mb-1">A 3D office that still opens on a weak laptop.</span>
+                            <span class="text-300">A building full of animated characters is a lot to ask of a four year old machine, and the launch site cannot afford to show a blank box to a visitor. The site opens on a video poster and loads the real scene behind it, then cross fades once it is ready. If the device is weak, WebGL is missing or the visitor asked for reduced motion, the video simply stays. Nobody gets a broken page, and nobody waits for a download they did not ask for.</span>
+                        </div>
+                    </li>
+                    <li class="mb-4 d-flex align-items-start">
+                        <i class="ri-translate-2 text-primary fs-5 me-3 mt-1"></i>
+                        <div>
+                            <span class="text-dark fw-bold d-block mb-1">One account in English, the next in another language.</span>
+                            <span class="text-300">Research and output are separated on purpose. An account can study what is going viral in one country and publish in a completely different language, with its own audience, time zone and niche. That split is what lets one person run several accounts without writing everything twice.</span>
+                        </div>
+                    </li>
+                </ul>
+
+                <h3 class="fs-3 text-dark fw-bold mb-3 mt-6">How I write the code</h3>
+                <ul class="list-unstyled mb-5">
+                    <li class="mb-3 d-flex align-items-start">
+                        <i class="ri-check-line text-primary fs-5 me-3 mt-1"></i>
+                        <div><span class="text-dark fw-bold">One agent, one file, one job.</span><span class="text-300"> Research, scripts, remakes, production, QA, scheduling and publishing each live in their own module on the server, so a change to how scripts are written cannot break how videos are cut.</span></div>
+                    </li>
+                    <li class="mb-3 d-flex align-items-start">
+                        <i class="ri-check-line text-primary fs-5 me-3 mt-1"></i>
+                        <div><span class="text-dark fw-bold">The model is a setting, not a decision baked into the code.</span><span class="text-300"> Each agent names the model it wants in config, so a cheaper or better model can be swapped in without touching the pipeline.</span></div>
+                    </li>
+                    <li class="mb-3 d-flex align-items-start">
+                        <i class="ri-check-line text-primary fs-5 me-3 mt-1"></i>
+                        <div><span class="text-dark fw-bold">Typed from end to end.</span><span class="text-300"> Strict TypeScript across the app, the server and the site, with the 3D scene shared between the product and the launch site through one alias instead of a copy that quietly drifts.</span></div>
+                    </li>
+                    <li class="mb-3 d-flex align-items-start">
+                        <i class="ri-check-line text-primary fs-5 me-3 mt-1"></i>
+                        <div><span class="text-dark fw-bold">Failures are expected, not exceptional.</span><span class="text-300"> A source that goes down, a model that returns nonsense and a video file that will not open are all normal days. Each one is caught where it happens, written to the run log and shown in the office, rather than ending the run.</span></div>
+                    </li>
+                </ul>
+
+                <!-- Project gallery: the live launch site, which runs the product's own 3D scene. -->
+                <figure class="my-5">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="rounded-4 overflow-hidden border border-800">
+                                <img src="assets/imgs/projects/case-studies/reelhaus-hq-office.webp" alt="The launch site hero: stickers reading you record, twelve AI agents handle the rest, next to the live 3D office with named characters at their desks and status bubbles" width="1200" height="800" class="img-fluid w-100" loading="lazy" decoding="async">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="rounded-4 overflow-hidden border border-800">
+                                <img src="assets/imgs/projects/case-studies/reelhaus-hq-local.webp" alt="The local first section: your footage stays on your PC, with a run log showing research and script steps, and a diagram showing that only text goes to the AI models" width="1200" height="714" class="img-fluid w-100" loading="lazy" decoding="async">
+                            </div>
+                        </div>
+                    </div>
+                    <figcaption class="fs-7 text-300 mt-2">The launch site, running the product's own 3D scene rather than a recording of it.</figcaption>
+                </figure>
+
+                <h3 class="fs-3 text-dark fw-bold mb-3 mt-6">Delivery</h3>
+                <p class="text-300 mb-4">
+                    The product is in private alpha and opening through a waitlist, so what is public today is the launch site. It is worth a look for one reason: the office on it is the real scene from the app, served lazily and driven by the app's own store, so a visitor gets to use the product before being asked for an email.
+                </p>
+                <p class="text-300 mb-4">
+                    What ships is the repo, the server, the Python video toolchain and the setup guide, with the models configured per agent and the spend caps already in place.
+                </p>
+
+                <h3 class="fs-3 text-dark fw-bold mb-3 mt-6">What you get when you work with me</h3>
+                <ul class="list-unstyled mb-5">
+                    <li class="mb-3 d-flex align-items-start">
+                        <i class="ri-checkbox-circle-line text-primary fs-5 me-3 mt-1"></i>
+                        <div><span class="text-dark fw-bold">A product, not a prompt.</span><span class="text-300"> Interface, pipeline, storage, cost control and delivery, built to work together from the first day.</span></div>
+                    </li>
+                    <li class="mb-3 d-flex align-items-start">
+                        <i class="ri-checkbox-circle-line text-primary fs-5 me-3 mt-1"></i>
+                        <div><span class="text-dark fw-bold">AI spend you can predict.</span><span class="text-300"> Every call priced before it is sent, caps you set, and a record of what each run cost.</span></div>
+                    </li>
+                    <li class="mb-3 d-flex align-items-start">
+                        <i class="ri-checkbox-circle-line text-primary fs-5 me-3 mt-1"></i>
+                        <div><span class="text-dark fw-bold">Your files stay yours.</span><span class="text-300"> Heavy media work runs locally by design, so client footage never has to be uploaded to a third party.</span></div>
+                    </li>
+                    <li class="mb-3 d-flex align-items-start">
+                        <i class="ri-checkbox-circle-line text-primary fs-5 me-3 mt-1"></i>
+                        <div><span class="text-dark fw-bold">An interface people want to open.</span><span class="text-300"> I design the thing as well as build it, so the product does not arrive as a wall of forms.</span></div>
+                    </li>
+                </ul>
+
+                <div class="bg-linear-1 p-5 rounded-4 text-white-keep my-6">
+                    <h5 class="fs-5 fw-bold mb-4 text-white-keep text-center">What the client got</h5>
+                    <div class="row g-4 text-center">
+                        <div class="col-4">
+                            <h3 class="ds-4 text-white-keep fw-bold mb-1">12</h3>
+                            <p class="fs-7 text-white-50 mb-0">Agents in one run, each with its own job and model</p>
+                        </div>
+                        <div class="col-4">
+                            <h3 class="ds-4 text-white-keep fw-bold mb-1">2</h3>
+                            <p class="fs-7 text-white-50 mb-0">Steps that still need you: record and approve</p>
+                        </div>
+                        <div class="col-4">
+                            <h3 class="ds-4 text-white-keep fw-bold mb-1">5</h3>
+                            <p class="fs-7 text-white-50 mb-0">Open weight models, picked per agent and swappable</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Prev / Next Navigation -->
+                <div class="d-flex justify-content-between align-items-center gap-2 pt-6 border-top border-800">
+                    <a href="/work-ilmora-lms" class="btn btn-outline-secondary text-uppercase fs-7">
+                        <i class="ri-arrow-left-line me-2"></i>Previous<span class="d-none d-sm-inline">&nbsp;Project</span>
+                    </a>
+                    <a href="/work-dashboard-benchmarking" class="btn btn-gradient text-uppercase fs-7">
+                        Next<span class="d-none d-sm-inline">&nbsp;Project</span> <i class="ri-arrow-right-line ms-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
