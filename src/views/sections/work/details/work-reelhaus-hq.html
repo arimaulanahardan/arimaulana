@@ -47,7 +47,7 @@
 
                 <!-- Showcase Image -->
                 <div class="my-6 rounded-4 overflow-hidden shadow-lg border border-800">
-                    <img src="assets/imgs/projects/projects-1/work-reelhaus-hq.webp" alt="Reelhaus HQ: a cutaway 3D office with twelve named agents at their desks, and the relay of twelve steps from Ari starting the run to you approving the post kit" width="1200" height="1200" class="img-fluid w-100 object-fit-cover" style="max-height: 520px;">
+                    <img src="assets/imgs/projects/projects-1/work-reelhaus-hq.webp" alt="The Reelhaus launch page: stickers reading you record, 12 AI agents handle the rest, next to the live 3D office, above the relay of twelve steps from Ari starting the run to you approving the post kit" width="1200" height="1200" class="img-fluid w-100 object-fit-cover" style="max-height: 520px;">
                 </div>
 
                 <!-- Case Study Details -->
@@ -117,10 +117,10 @@
                     One run is twelve steps, and it stops twice for you. Step six is your recording, step twelve is your approval. Everything in between happens on its own, and you can watch it move.
                 </p>
                 <figure class="my-5">
-                    <div class="rounded-4 overflow-hidden border border-800">
-                        <img src="assets/imgs/projects/case-studies/reelhaus-hq-relay.webp" alt="The relay of a run: Ari starts it, Nova researches, Rocco picks ideas, Remi writes, Sasha briefs you, you record, Dante edits, Luna captions, Jules checks, Kip picks the slot, Pia packs the kit and you approve, with a progress bar showing the step, the clock and the spend so far" width="1200" height="878" class="img-fluid w-100" loading="lazy" decoding="async">
-                    </div>
-                    <figcaption class="fs-7 text-300 mt-2">The twelve steps of a run, with the two stops where you step in shown in cream.</figcaption>
+                    <a href="assets/imgs/projects/case-studies/reelhaus-hq-how-it-works.webp" target="_blank" rel="noopener" class="arch-diagram d-block rounded-4 border border-800" aria-label="Open the Reelhaus run drawing in full size">
+                        <img src="assets/imgs/projects/case-studies/reelhaus-hq-how-it-works-1240.webp" srcset="assets/imgs/projects/case-studies/reelhaus-hq-how-it-works-1240.webp 1240w, assets/imgs/projects/case-studies/reelhaus-hq-how-it-works.webp 2480w" sizes="(min-width: 992px) 860px, 100vw" alt="One run step by step: you ask for a video, Ari starts the run, Nova researches rising videos with yt-dlp and a logged out browser, Rocco picks the idea, Remi writes the script rebuilt on the viral pattern card, Sasha briefs you, you record one take that stays on your machine, Dante applies the edit template with ffmpeg, OpenCV, MediaPipe and Whisper, Luna writes the caption, hashtags and thumbnail, Jules checks it, Kip picks the posting slot with plain code in the audience time zone, Pia packs video.mp4, caption.txt, thumbnail.png and post.json, and you approve and post, because nothing is uploaded for you" width="2480" height="1560" loading="lazy" decoding="async">
+                    </a>
+                    <figcaption class="fs-7 text-300 mt-2">One run, step by step. Green is you, purple is an agent with its own model, blue is plain code. <span class="d-md-none">Swipe sideways, or tap to open it full size.</span></figcaption>
                 </figure>
 
                 <h3 class="fs-3 text-dark fw-bold mb-3 mt-6">The stack</h3>
@@ -134,6 +134,95 @@
                     </div>
                     <figcaption class="fs-7 text-300 mt-2">Blue is what people do, grey is internal. <span class="d-md-none">Swipe sideways to see all of it.</span></figcaption>
                 </figure>
+
+                <h4 class="fs-4 text-dark fw-bold mb-3 mt-5">Everything that is in it</h4>
+                <div class="row g-3 mb-5">
+                    <div class="col-md-6">
+                        <span class="fs-7 text-uppercase text-secondary d-block mb-1">Interface</span>
+                        <p class="text-300 mb-0">React 19, TypeScript, Vite 6 and Tailwind CSS v4.</p>
+                    </div>
+                    <div class="col-md-6">
+                        <span class="fs-7 text-uppercase text-secondary d-block mb-1">3D</span>
+                        <p class="text-300 mb-0">three.js with React Three Fiber and drei. Characters and furniture are built from primitives in code, with no imported models.</p>
+                    </div>
+                    <div class="col-md-6">
+                        <span class="fs-7 text-uppercase text-secondary d-block mb-1">State</span>
+                        <p class="text-300 mb-0">zustand, in one store that the product and the launch site both read.</p>
+                    </div>
+                    <div class="col-md-6">
+                        <span class="fs-7 text-uppercase text-secondary d-block mb-1">Server</span>
+                        <p class="text-300 mb-0">Hono on Node, pushing every change to the office over server sent events.</p>
+                    </div>
+                    <div class="col-md-6">
+                        <span class="fs-7 text-uppercase text-secondary d-block mb-1">Data</span>
+                        <p class="text-300 mb-0">SQLite through the built in node:sqlite in WAL mode, so there is no native build step to go wrong on a client machine.</p>
+                    </div>
+                    <div class="col-md-6">
+                        <span class="fs-7 text-uppercase text-secondary d-block mb-1">Models</span>
+                        <p class="text-300 mb-0">OpenRouter: DeepSeek v4 Pro and v4.1 Flash, Qwen3.7 Plus and Flash, Kimi K3.1 Pro. Each agent names its model in config.</p>
+                    </div>
+                    <div class="col-md-6">
+                        <span class="fs-7 text-uppercase text-secondary d-block mb-1">Research</span>
+                        <p class="text-300 mb-0">yt-dlp, a logged out browser and a community signal engine, cached per topic and country.</p>
+                    </div>
+                    <div class="col-md-6">
+                        <span class="fs-7 text-uppercase text-secondary d-block mb-1">Video</span>
+                        <p class="text-300 mb-0">Python with ffmpeg, OpenCV, MediaPipe and Whisper, split into modules for cuts, framing, motion, zoom, music, speech, subtitles and render.</p>
+                    </div>
+                    <div class="col-md-6">
+                        <span class="fs-7 text-uppercase text-secondary d-block mb-1">Thumbnails</span>
+                        <p class="text-300 mb-0">An HTML template rendered to PNG through headless Chrome, on the same machine.</p>
+                    </div>
+                    <div class="col-md-6">
+                        <span class="fs-7 text-uppercase text-secondary d-block mb-1">Launch site</span>
+                        <p class="text-300 mb-0">The same React and three.js scene, imported through one alias instead of copied, and loaded lazily over a video poster.</p>
+                    </div>
+                </div>
+
+                <h3 class="fs-3 text-dark fw-bold mb-3 mt-6">How the 3D office actually works</h3>
+                <p class="text-300 mb-4">
+                    The office is not a video and not a decoration. It is a view of what the server is doing, and it had to run on a laptop while twelve agents work.
+                </p>
+                <ul class="list-unstyled mb-5">
+                    <li class="mb-3 d-flex align-items-start">
+                        <i class="ri-shapes-line text-primary fs-5 me-3 mt-1"></i>
+                        <div><span class="text-dark fw-bold">Built from code, not from a model pack.</span><span class="text-300"> The building is laid out in world units where one floor equals one unit, and every character is assembled from a few primitives. Nothing is downloaded as a mesh, so the whole office ships as part of the bundle and starts instantly.</span></div>
+                    </li>
+                    <li class="mb-3 d-flex align-items-start">
+                        <i class="ri-palette-line text-primary fs-5 me-3 mt-1"></i>
+                        <div><span class="text-dark fw-bold">Materials and labels are made once and shared.</span><span class="text-300"> Every colour has one matte material cached and reused, and the room name tags are drawn once onto canvas textures rather than being eighteen separate text meshes. That is what keeps a building this busy cheap to draw.</span></div>
+                    </li>
+                    <li class="mb-3 d-flex align-items-start">
+                        <i class="ri-walk-line text-primary fs-5 me-3 mt-1"></i>
+                        <div><span class="text-dark fw-bold">Movement lives outside React.</span><span class="text-300"> Walking is a per frame state machine that components read each frame, so a character crossing a floor never triggers a React render. Each character queues its trips rather than overlapping them: a hand-off walk, a room order, or a trip between their desk and where they idle.</span></div>
+                    </li>
+                    <li class="mb-3 d-flex align-items-start">
+                        <i class="ri-building-4-line text-primary fs-5 me-3 mt-1"></i>
+                        <div><span class="text-dark fw-bold">Hand-offs are real, including the lift.</span><span class="text-300"> When work passes from one agent to another on a different floor, they walk to the core, ride the glass lift, two at a time, deliver the work with a bubble and walk back. What you are watching is the pipeline moving, not a loop on a timer.</span></div>
+                    </li>
+                    <li class="mb-3 d-flex align-items-start">
+                        <i class="ri-cup-line text-primary fs-5 me-3 mt-1"></i>
+                        <div><span class="text-dark fw-bold">The building stays alive between runs.</span><span class="text-300"> Idle agents take short outings to the pantry, the lounge or the screening room, and two of them will stop and talk. All of it is client side, and any outing is cut short the moment that agent has real work.</span></div>
+                    </li>
+                </ul>
+
+                <figure class="my-5">
+                    <div class="rounded-4 overflow-hidden border border-800">
+                        <img src="assets/imgs/projects/case-studies/reelhaus-hq-app-office.webp" alt="The product itself: the Reelhaus HQ office view with the cutaway building, named agents at their desks, status bubbles reading Sasha: 4 scripts waiting for your recording and Pia: 1 ready to post, the project tray along the bottom and the live team log on the right" width="1400" height="834" class="img-fluid w-100" loading="lazy" decoding="async">
+                    </div>
+                    <figcaption class="fs-7 text-300 mt-2">The product itself. The team log on the right is the same run you are watching in the building.</figcaption>
+                </figure>
+
+                <h3 class="fs-3 text-dark fw-bold mb-3 mt-6">What arrives at the end, and why nothing is posted for you</h3>
+                <p class="text-300 mb-4">
+                    A run ends in a folder. Kip picks the posting slot with plain code and no model at all: the best window for that audience in their own time zone, one post per day, and a slot that has been handed out is never reused. Pia then writes the kit next to it: the edited <code>video.mp4</code>, <code>caption.txt</code>, <code>script.md</code>, a <code>thumbnail.png</code> rendered locally from an HTML template through headless Chrome, and a <code>post.json</code> with everything in machine readable form.
+                </p>
+                <p class="text-300 mb-4">
+                    Then it stops. Nothing is uploaded anywhere: the kit opens the upload page for the platform you want and you post it yourself. That is deliberate. Posting on your behalf means holding your platform passwords or tokens, and automated uploads are exactly what gets creator accounts limited. The whole point of the product is to remove the hours, not to gamble the account, and the cost of that choice is one click.
+                </p>
+                <p class="text-300 mb-4">
+                    One small thing that matters in daily use: if you edit the caption by hand and the run refreshes the kit, your version survives. The kit keeps a hash of what Pia last wrote, so it only replaces what it still owns.
+                </p>
 
                 <h3 class="fs-3 text-dark fw-bold mb-3 mt-6">The hard parts, and how I solved them</h3>
                 <p class="text-300 mb-4">
@@ -197,21 +286,28 @@
                     </li>
                 </ul>
 
-                <!-- Project gallery: the live launch site, which runs the product's own 3D scene. -->
+                <!-- Project gallery: the product's other two views, plus the launch site. -->
                 <figure class="my-5">
                     <div class="row g-4">
                         <div class="col-md-6">
                             <div class="rounded-4 overflow-hidden border border-800">
-                                <img src="assets/imgs/projects/case-studies/reelhaus-hq-office.webp" alt="The launch site hero: stickers reading you record, twelve AI agents handle the rest, next to the live 3D office with named characters at their desks and status bubbles" width="1200" height="800" class="img-fluid w-100" loading="lazy" decoding="async">
+                                <img src="assets/imgs/projects/case-studies/reelhaus-hq-app-pipeline.webp" alt="The pipeline view: twelve agent cards with their role, what they do and how many jobs are in their queue, Ivy working, Sasha and Pia waiting, the rest idle" width="1400" height="834" class="img-fluid w-100" loading="lazy" decoding="async">
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="rounded-4 overflow-hidden border border-800">
-                                <img src="assets/imgs/projects/case-studies/reelhaus-hq-local.webp" alt="The local first section: your footage stays on your PC, with a run log showing research and script steps, and a diagram showing that only text goes to the AI models" width="1200" height="714" class="img-fluid w-100" loading="lazy" decoding="async">
+                                <img src="assets/imgs/projects/case-studies/reelhaus-hq-app-room.webp" alt="A room view: the camera has flown into the Writers' Room on floor 3, with a panel showing what is working, what is for you and what is done today, who is in the room, and a box to give that office an order" width="1400" height="834" class="img-fluid w-100" loading="lazy" decoding="async">
                             </div>
                         </div>
                     </div>
-                    <figcaption class="fs-7 text-300 mt-2">The launch site, running the product's own 3D scene rather than a recording of it.</figcaption>
+                    <figcaption class="fs-7 text-300 mt-2">The same run as a pipeline, and a room you have stepped into to give that office an order directly.</figcaption>
+                </figure>
+
+                <figure class="my-5">
+                    <div class="rounded-4 overflow-hidden border border-800">
+                        <img src="assets/imgs/projects/case-studies/reelhaus-hq-local.webp" alt="The launch site section explaining that your footage stays on your PC, with a run log showing the research and script steps, and a diagram showing that only text goes to the AI models" width="1200" height="714" class="img-fluid w-100" loading="lazy" decoding="async">
+                    </div>
+                    <figcaption class="fs-7 text-300 mt-2">The launch site, which runs the product's own 3D scene rather than a recording of it.</figcaption>
                 </figure>
 
                 <h3 class="fs-3 text-dark fw-bold mb-3 mt-6">Delivery</h3>
