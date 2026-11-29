@@ -12,9 +12,9 @@
                     <span class="badge bg-linear-1 text-white-keep px-3 py-2 rounded-pill fs-8">AI Video Pipeline</span>
                 </div>
 
-                <h1 class="ds-3 text-dark fw-bold mb-4">Reelhaus HQ: twelve AI agents that turn one recording into a ready to post video</h1>
+                <h1 class="ds-3 text-dark fw-bold mb-4">Reelhaus Studio: twelve AI agents that take one recording and put it on seven platforms</h1>
                 <p class="fs-5 text-300 mb-6">
-                    A short form video agency came to me with a problem of volume. Every account needs research, a script, a recording, an edit, captions, a thumbnail and a posting slot, every day. I built them a content team made of twelve AI agents, each with one job and its own model. You ask for a video, the agents research what is taking off in your niche, write your version of it, brief you, edit the take you record, pack the post kit and tell you when to post. The whole handover happens inside a 3D office you can watch, so you always know who is working and what is waiting for you.
+                    A short form video agency came to me with a problem of volume. Every account needs research, a script, a recording, an edit, captions, a thumbnail, a posting slot and then the posting itself, every day. I built them a content team made of twelve AI agents, each with one job and its own model. You ask for a video, the agents research what is taking off in your niche, write your version of it, brief you, edit the take you record, check it, pack it and send it to the accounts you pick. The whole handover happens inside a 3D office you can watch, so you always know who is working and what is waiting for you.
                 </p>
 
                 <!-- Project Meta Details Grid -->
@@ -29,11 +29,11 @@
                     </div>
                     <div class="col-6 col-md-3">
                         <span class="fs-7 text-uppercase text-secondary d-block mb-1">Scope</span>
-                        <h6 class="fs-6 text-dark fw-bold mb-0">3D office app, agent pipeline, local video toolchain, launch site</h6>
+                        <h6 class="fs-6 text-dark fw-bold mb-0">3D office app, agent pipeline, local video toolchain, posting integration, launch site</h6>
                     </div>
                     <div class="col-6 col-md-3">
                         <span class="fs-7 text-uppercase text-secondary d-block mb-1">Tech Stack</span>
-                        <h6 class="fs-6 text-dark fw-bold mb-0">React 19, three.js, React Three Fiber, TypeScript, Tailwind CSS v4, Hono, Node, SQLite, Python, ffmpeg</h6>
+                        <h6 class="fs-6 text-dark fw-bold mb-0">React 19, three.js, React Three Fiber, TypeScript, Tailwind CSS v4, Hono, Node, SQLite, Python, ffmpeg, Repliz</h6>
                     </div>
                 </div>
 
@@ -47,8 +47,19 @@
 
                 <!-- Showcase Image -->
                 <div class="my-6 rounded-4 overflow-hidden shadow-lg border border-800">
-                    <img src="assets/imgs/projects/projects-1/work-reelhaus-hq-v2.webp" alt="The Reelhaus launch page: stickers reading you record, 12 AI agents handle the rest, next to the live 3D office, above the relay of twelve steps from Ari starting the run to you approving the post kit" width="1200" height="1200" class="img-fluid w-100 object-fit-cover" style="max-height: 520px;">
+                    <img src="assets/imgs/projects/projects-1/work-reelhaus-hq-v3.webp" alt="The Reelhaus Studio launch page: stickers reading you record, 12 AI agents handle the rest, next to the live 3D office, above the pipeline view with the twelve agent cards and their queues" width="1200" height="1200" class="img-fluid w-100 object-fit-cover" style="max-height: 520px;">
                 </div>
+
+                <!-- The product in motion: the same scene the launch page runs, recorded as a loop. -->
+                <figure class="my-6">
+                    <div class="rounded-4 overflow-hidden border border-800 bg-dark">
+                        <video class="w-100 h-auto d-block" width="1072" height="960" autoplay muted loop playsinline controls preload="metadata" poster="assets/imgs/projects/case-studies/reelhaus-studio-office-poster.jpg" aria-label="The Reelhaus Studio office in motion: agents walking between rooms on six floors, taking the glass lift and delivering work, with traffic passing on the street outside">
+                            <source src="assets/video/reelhaus-studio-office.webm" type="video/webm">
+                            <source src="assets/video/reelhaus-studio-office.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <figcaption class="fs-7 text-300 mt-2">Ten seconds of a working day. Every walk is a hand-off between two agents, and the lift takes two at a time.</figcaption>
+                </figure>
 
                 <!-- Case Study Details -->
                 <h3 class="fs-3 text-dark fw-bold mb-3 mt-6">The problem</h3>
@@ -59,7 +70,7 @@
                     The usual answer is to buy six tools and glue them together: one for trends, one for scripts, one for editing, one for captions, one for scheduling, and a spreadsheet to keep track. Every handover between them is manual, nobody can see where a video is stuck, and the bill arrives from six directions.
                 </p>
                 <p class="text-300 mb-4">
-                    So the brief was not "build an AI script writer". It was: take the whole run, from what is trending to a file I can post, and leave me with only the two jobs a machine cannot do, which are standing in front of the camera and saying yes.
+                    So the brief was not "build an AI script writer". It was: take the whole run, from what is trending to a post that is live on the accounts, and leave me with only the two jobs a machine should not do, which are standing in front of the camera and saying yes.
                 </p>
 
                 <h3 class="fs-3 text-dark fw-bold mb-3 mt-6">Why a building, and not another dashboard</h3>
@@ -70,7 +81,7 @@
                     I gave the pipeline a place instead. Every agent has a desk in a room on one of six floors. When Nova finishes researching and hands the work to Rocco, you watch her walk out of the Research Lab, take the glass lift and deliver it. A status bubble over a desk tells you who is working, and an amber bubble tells you who is waiting for you. One glance replaces a status page.
                 </p>
                 <p class="text-300 mb-4">
-                    It also solves something quieter. People do not trust a black box that spends their money. Watching the work move makes the thing legible, and a tool you can read is a tool you keep using.
+                    It also solves something quieter. People do not trust a black box that spends their money and posts in their name. Watching the work move makes the thing legible, and a tool you can read is a tool you keep using.
                 </p>
 
                 <h4 class="fs-4 text-dark fw-bold mb-3 mt-5">What I built</h4>
@@ -104,33 +115,40 @@
                         </div>
                     </li>
                     <li class="mb-3 d-flex align-items-start">
-                        <i class="ri-folder-check-line text-primary fs-5 me-3 mt-1"></i>
+                        <i class="ri-send-plane-line text-primary fs-5 me-3 mt-1"></i>
                         <div>
-                            <span class="text-dark fw-bold">A post kit, not a pile of files.</span>
-                            <span class="text-300"> Every run ends in one folder: the finished video, the caption, the hashtags, the thumbnail and the posting slot, with links straight to the upload pages. Accounts can each have their own language, audience, time zone and niche.</span>
+                            <span class="text-dark fw-bold">Posting that goes all the way out.</span>
+                            <span class="text-300"> Every run ends in one folder with the video, the caption per platform, the hashtags, the thumbnail and the slot. From there you pick the accounts and the mode, and the post goes live or waits in the schedule. Accounts can each have their own language, audience, time zone and niche.</span>
+                        </div>
+                    </li>
+                    <li class="mb-3 d-flex align-items-start">
+                        <i class="ri-image-line text-primary fs-5 me-3 mt-1"></i>
+                        <div>
+                            <span class="text-dark fw-bold">Feed posts, not only video.</span>
+                            <span class="text-300"> Single images, carousels and text posts come out of the same team with no recording at all. Slides are drawn locally at 1080 by 1350, and where a slide needs an AI image you get a ready made prompt and upload the result.</span>
                         </div>
                     </li>
                 </ul>
 
                 <h3 class="fs-3 text-dark fw-bold mb-3 mt-6">How a run works</h3>
                 <p class="text-300 mb-4">
-                    One run is twelve steps, and it stops twice for you. Step six is your recording, step twelve is your approval. Everything in between happens on its own, and you can watch it move.
+                    One run is a relay, and it stops twice for you. Once for the recording, once for the approval. Everything in between happens on its own, and you can watch it move.
                 </p>
                 <figure class="my-5">
-                    <a href="assets/imgs/projects/case-studies/reelhaus-hq-how-it-works.webp" target="_blank" rel="noopener" class="arch-diagram d-block rounded-4 border border-800" aria-label="Open the Reelhaus run drawing in full size">
-                        <img src="assets/imgs/projects/case-studies/reelhaus-hq-how-it-works-1240.webp" srcset="assets/imgs/projects/case-studies/reelhaus-hq-how-it-works-1240.webp 1240w, assets/imgs/projects/case-studies/reelhaus-hq-how-it-works.webp 2480w" sizes="(min-width: 992px) 860px, 100vw" alt="One run step by step: you ask for a video, Ari starts the run, Nova researches rising videos with yt-dlp and a logged out browser, Rocco picks the idea, Remi writes the script rebuilt on the viral pattern card, Sasha briefs you, you record one take that stays on your machine, Dante applies the edit template with ffmpeg, OpenCV, MediaPipe and Whisper, Luna writes the caption, hashtags and thumbnail, Jules checks it, Kip picks the posting slot with plain code in the audience time zone, Pia packs video.mp4, caption.txt, thumbnail.png and post.json, and you approve and post, because nothing is uploaded for you" width="2480" height="1560" loading="lazy" decoding="async">
+                    <a href="assets/imgs/projects/case-studies/reelhaus-studio-how-it-works.webp" target="_blank" rel="noopener" class="arch-diagram d-block rounded-4 border border-800" aria-label="Open the Reelhaus Studio run drawing in full size">
+                        <img src="assets/imgs/projects/case-studies/reelhaus-studio-how-it-works-1240.webp" srcset="assets/imgs/projects/case-studies/reelhaus-studio-how-it-works-1240.webp 1240w, assets/imgs/projects/case-studies/reelhaus-studio-how-it-works.webp 2480w" sizes="(min-width: 992px) 860px, 100vw" alt="One run step by step: you ask for a video, Ari starts the run, Nova researches rising videos with yt-dlp and a logged out browser, Rocco picks the idea, Remi writes the script rebuilt on the viral pattern card, Sasha briefs you, you record one take that stays on your machine, Dante applies the edit template with ffmpeg, OpenCV, MediaPipe and Whisper, Luna writes the caption, hashtags and thumbnail, Jules checks the limits, the fit and the facts, Kip picks the posting slot with plain code in the audience time zone, Pia packs video.mp4, caption.txt, thumbnail.png and post.json, you pick the platforms and the mode and confirm, and Repliz sends it on six platforms through official APIs while X goes through your own browser" width="2480" height="1560" loading="lazy" decoding="async">
                     </a>
                     <figcaption class="fs-7 text-300 mt-2">One run, step by step. Green is you, purple is an agent with its own model, blue is plain code. <span class="d-md-none">Swipe sideways, or tap to open it full size.</span></figcaption>
                 </figure>
 
                 <h3 class="fs-3 text-dark fw-bold mb-3 mt-6">The stack</h3>
                 <p class="text-300 mb-4">
-                    The office is React and three.js through React Three Fiber, driven by one store, so the same scene can be dropped into the launch site without rebuilding it. Behind it a small Hono server on Node runs the agents, keeps every run in SQLite and calls the models through OpenRouter. The video work never goes near a server: it runs on your own machine in Python with ffmpeg, OpenCV, MediaPipe and Whisper.
+                    The office is React and three.js through React Three Fiber, driven by one store, so the same scene can be dropped into the launch site without rebuilding it. Behind it a small Hono server on Node runs the agents, keeps every run in SQLite and calls the models through OpenRouter or Anoman. The video work never goes near a server: it runs on your own machine in Python with ffmpeg, OpenCV, MediaPipe and Whisper. The posting layer sits at the end and is the only part that talks to the outside world.
                 </p>
                 <figure class="my-5">
-                    <div class="arch-diagram stack-diagram rounded-4 border border-800" role="img" aria-label="Reelhaus HQ stack diagram">
-                        <img class="stack-light" src="assets/imgs/projects/case-studies/reelhaus-hq-stack-1240.webp" srcset="assets/imgs/projects/case-studies/reelhaus-hq-stack-1240.webp 1240w, assets/imgs/projects/case-studies/reelhaus-hq-stack.webp 1840w" sizes="(min-width: 992px) 860px, 100vw" alt="Reelhaus HQ stack: you chat, record and approve in the 3D office built with React 19, three.js, React Three Fiber, zustand and Tailwind v4; a run engine on Hono and Node drives twelve agents and stores runs, projects and spend in SQLite in WAL mode; research uses yt-dlp and a logged out browser; a budget guard prices every call before it is sent to the open weight models on OpenRouter, which only ever receive text; video is cut on your own PC with ffmpeg, OpenCV, MediaPipe and Whisper, and handed to you as a post kit" width="1840" height="920" loading="lazy" decoding="async">
-                        <img class="stack-dark" src="assets/imgs/projects/case-studies/reelhaus-hq-stack-dark-1240.webp" srcset="assets/imgs/projects/case-studies/reelhaus-hq-stack-dark-1240.webp 1240w, assets/imgs/projects/case-studies/reelhaus-hq-stack-dark.webp 1840w" sizes="(min-width: 992px) 860px, 100vw" alt="Reelhaus HQ stack: you chat, record and approve in the 3D office built with React 19, three.js, React Three Fiber, zustand and Tailwind v4; a run engine on Hono and Node drives twelve agents and stores runs, projects and spend in SQLite in WAL mode; research uses yt-dlp and a logged out browser; a budget guard prices every call before it is sent to the open weight models on OpenRouter, which only ever receive text; video is cut on your own PC with ffmpeg, OpenCV, MediaPipe and Whisper, and handed to you as a post kit" width="1840" height="920" loading="lazy" decoding="async">
+                    <div class="arch-diagram stack-diagram rounded-4 border border-800" role="img" aria-label="Reelhaus Studio stack diagram">
+                        <img class="stack-light" src="assets/imgs/projects/case-studies/reelhaus-studio-stack-1240.webp" srcset="assets/imgs/projects/case-studies/reelhaus-studio-stack-1240.webp 1240w, assets/imgs/projects/case-studies/reelhaus-studio-stack.webp 1840w" sizes="(min-width: 992px) 860px, 100vw" alt="Reelhaus Studio stack: you chat, record and approve in the 3D office built with React 19, three.js, React Three Fiber, zustand and Tailwind v4; a run engine on Hono and Node drives twelve agents and stores runs, projects and spend in SQLite in WAL mode; research uses yt-dlp and a logged out browser; a budget guard prices every call before it is sent to the open weight models through OpenRouter or Anoman, which only ever receive text; video is cut on your own PC with ffmpeg, OpenCV, MediaPipe and Whisper, handed to you as a post kit, and sent out through Repliz on official APIs with X going through your own Chrome" width="1840" height="920" loading="lazy" decoding="async">
+                        <img class="stack-dark" src="assets/imgs/projects/case-studies/reelhaus-studio-stack-dark-1240.webp" srcset="assets/imgs/projects/case-studies/reelhaus-studio-stack-dark-1240.webp 1240w, assets/imgs/projects/case-studies/reelhaus-studio-stack-dark.webp 1840w" sizes="(min-width: 992px) 860px, 100vw" alt="Reelhaus Studio stack: you chat, record and approve in the 3D office built with React 19, three.js, React Three Fiber, zustand and Tailwind v4; a run engine on Hono and Node drives twelve agents and stores runs, projects and spend in SQLite in WAL mode; research uses yt-dlp and a logged out browser; a budget guard prices every call before it is sent to the open weight models through OpenRouter or Anoman, which only ever receive text; video is cut on your own PC with ffmpeg, OpenCV, MediaPipe and Whisper, handed to you as a post kit, and sent out through Repliz on official APIs with X going through your own Chrome" width="1840" height="920" loading="lazy" decoding="async">
                     </div>
                     <figcaption class="fs-7 text-300 mt-2">Blue is what people do, grey is internal. <span class="d-md-none">Swipe sideways to see all of it.</span></figcaption>
                 </figure>
@@ -151,7 +169,7 @@
                     </div>
                     <div class="col-md-6">
                         <span class="fs-7 text-uppercase text-secondary d-block mb-1">Server</span>
-                        <p class="text-300 mb-0">Hono on Node, pushing every change to the office over server sent events.</p>
+                        <p class="text-300 mb-0">Hono on Node, pushing every change to the office over server sent events, including the live log of a post going out.</p>
                     </div>
                     <div class="col-md-6">
                         <span class="fs-7 text-uppercase text-secondary d-block mb-1">Data</span>
@@ -159,7 +177,7 @@
                     </div>
                     <div class="col-md-6">
                         <span class="fs-7 text-uppercase text-secondary d-block mb-1">Models</span>
-                        <p class="text-300 mb-0">OpenRouter: DeepSeek v4 Pro and v4.1 Flash, Qwen3.7 Plus and Flash, Kimi K3.1 Pro. Each agent names its model in config.</p>
+                        <p class="text-300 mb-0">DeepSeek v4 Pro and v4.1 Flash, Qwen3.7 Plus and Flash, Kimi K3.1 Pro, through OpenRouter or Anoman. Each agent names its model in config, and the two providers never share a pick.</p>
                     </div>
                     <div class="col-md-6">
                         <span class="fs-7 text-uppercase text-secondary d-block mb-1">Research</span>
@@ -170,12 +188,20 @@
                         <p class="text-300 mb-0">Python with ffmpeg, OpenCV, MediaPipe and Whisper, split into modules for cuts, framing, motion, zoom, music, speech, subtitles and render.</p>
                     </div>
                     <div class="col-md-6">
-                        <span class="fs-7 text-uppercase text-secondary d-block mb-1">Thumbnails</span>
-                        <p class="text-300 mb-0">An HTML template rendered to PNG through headless Chrome, on the same machine.</p>
+                        <span class="fs-7 text-uppercase text-secondary d-block mb-1">Images</span>
+                        <p class="text-300 mb-0">Feed slides drawn locally at 1080 by 1350, thumbnails rendered from an HTML template through headless Chrome, and backgrounds removed offline on the same machine.</p>
+                    </div>
+                    <div class="col-md-6">
+                        <span class="fs-7 text-uppercase text-secondary d-block mb-1">Posting</span>
+                        <p class="text-300 mb-0">Repliz for the official platform APIs, plus a browser robot for the one platform that has no usable API, driven by a local tool the server calls.</p>
                     </div>
                     <div class="col-md-6">
                         <span class="fs-7 text-uppercase text-secondary d-block mb-1">Launch site</span>
                         <p class="text-300 mb-0">The same React and three.js scene, imported through one alias instead of copied, and loaded lazily over a video poster.</p>
+                    </div>
+                    <div class="col-md-6">
+                        <span class="fs-7 text-uppercase text-secondary d-block mb-1">Design system</span>
+                        <p class="text-300 mb-0">One set of tokens for colour, type, spacing and motion, with text at WCAG AA on every ground, including over the 3D scene.</p>
                     </div>
                 </div>
 
@@ -202,31 +228,72 @@
                     </li>
                     <li class="mb-3 d-flex align-items-start">
                         <i class="ri-cup-line text-primary fs-5 me-3 mt-1"></i>
-                        <div><span class="text-dark fw-bold">The building stays alive between runs.</span><span class="text-300"> Idle agents take short outings to the pantry, the lounge or the screening room, and two of them will stop and talk. All of it is client side, and any outing is cut short the moment that agent has real work.</span></div>
+                        <div><span class="text-dark fw-bold">The building stays alive between runs.</span><span class="text-300"> Idle agents take short outings to the pantry, the lounge or the screening room, and two of them will stop and talk. All of it is client side, and any outing is cut short the moment that agent has real work. When the machine asks for reduced motion, the building holds still.</span></div>
                     </li>
                 </ul>
 
                 <figure class="my-5">
                     <div class="rounded-4 overflow-hidden border border-800">
-                        <img src="assets/imgs/projects/case-studies/reelhaus-hq-app-office.webp" alt="The product itself: the Reelhaus HQ office view with the cutaway building, named agents at their desks, status bubbles reading Sasha: 4 scripts waiting for your recording and Pia: 1 ready to post, the project tray along the bottom and the live team log on the right" width="1400" height="834" class="img-fluid w-100" loading="lazy" decoding="async">
+                        <img src="assets/imgs/projects/case-studies/reelhaus-studio-app-office.webp" alt="The product itself: the Reelhaus Studio office view with the cutaway building, named agents at their desks, the top bar with Brief, Models, Guide and Run everything, the project tray along the bottom and the live chat on the right" width="2000" height="1188" class="img-fluid w-100" loading="lazy" decoding="async">
                     </div>
-                    <figcaption class="fs-7 text-300 mt-2">The product itself. The team log on the right is the same run you are watching in the building.</figcaption>
+                    <figcaption class="fs-7 text-300 mt-2">The product itself, after the redesign: a light interface around a scene that stays the brightest thing on the screen.</figcaption>
                 </figure>
 
-                <h3 class="fs-3 text-dark fw-bold mb-3 mt-6">What arrives at the end, and why nothing is posted for you</h3>
+                <h3 class="fs-3 text-dark fw-bold mb-3 mt-6">Posting: the part that touches the real accounts</h3>
                 <p class="text-300 mb-4">
-                    A run ends in a folder. Kip picks the posting slot with plain code and no model at all: the best window for that audience in their own time zone, one post per day, and a slot that has been handed out is never reused. Pia then writes the kit next to it: the edited <code>video.mp4</code>, <code>caption.txt</code>, <code>script.md</code>, a <code>thumbnail.png</code> rendered locally from an HTML template through headless Chrome, and a <code>post.json</code> with everything in machine readable form.
+                    This is where most AI content tools either stop or get reckless. Stopping leaves the owner uploading seven times by hand. Getting reckless means holding platform passwords and pushing uploads through a script, which is exactly what gets accounts limited. I took a third route.
                 </p>
                 <p class="text-300 mb-4">
-                    Then it stops. Nothing is uploaded anywhere: the kit opens the upload page for the platform you want and you post it yourself. That is deliberate. Posting on your behalf means holding your platform passwords or tokens, and automated uploads are exactly what gets creator accounts limited. The whole point of the product is to remove the hours, not to gamble the account, and the cost of that choice is one click.
+                    Posting runs through <strong class="text-dark">Repliz</strong>, which holds the official platform connections. Facebook, Instagram, Threads, LinkedIn, TikTok and YouTube go out on official APIs, with one set of accounts per brand. The seventh, X, has no usable API at this tier, so it goes through a browser robot driving a Chrome window that is already signed in on the owner's own machine. Nothing in the system ever stores a platform password.
                 </p>
                 <p class="text-300 mb-4">
-                    One small thing that matters in daily use: if you edit the caption by hand and the run refreshes the kit, your version survives. The kit keeps a hash of what Pia last wrote, so it only replaces what it still owns.
+                    The owner always picks two things before anything moves: which accounts, and which mode. A test run drives the robot through every step and stops before the post. A private upload leaves a draft on the platforms that support drafts. Publish now goes live. Schedule hands the post to Repliz for a time in the account's own zone. There is no default that sends: with no platform ticked, nothing goes anywhere.
+                </p>
+                <p class="text-300 mb-4">
+                    The rest is the unglamorous work that makes it usable every day. One send at a time, because a robot upload takes minutes and two at once would fight over the same browser. Every line of the send streams into the panel as it happens, so a send that stalls is visible rather than mysterious. A platform that already went out cannot be picked again. A slot that has been used is never handed out twice, and a scheduled post keeps its place in Kip's plan rather than being quietly moved.
+                </p>
+                <figure class="my-5">
+                    <div class="row g-4 align-items-start">
+                        <div class="col-md-5">
+                            <div class="rounded-4 overflow-hidden border border-800">
+                                <img src="assets/imgs/projects/case-studies/reelhaus-studio-app-post.webp" alt="The Post section of a project: each platform with its account, the ones already posted marked with a link to view them in Repliz, TikTok and YouTube greyed out because this kit is images, and the four modes with a line each explaining what they do" width="800" height="1730" class="img-fluid w-100" loading="lazy" decoding="async">
+                            </div>
+                        </div>
+                        <div class="col-md-7">
+                            <div class="rounded-4 overflow-hidden border border-800">
+                                <img src="assets/imgs/projects/case-studies/reelhaus-studio-app-monitor.webp" alt="The Monitor panel: every connected account in one list with its followers, comments not handled yet and comments that look like a client asking, and buttons that open the right page in Repliz. Account names and counts are blurred" width="1360" height="1126" class="img-fluid w-100" loading="lazy" decoding="async">
+                            </div>
+                            <p class="fs-7 text-300 mt-3 mb-0">Account names and numbers are blurred here. The owner's real accounts are connected, so the screenshot is from a working install rather than a demo.</p>
+                        </div>
+                    </div>
+                    <figcaption class="fs-7 text-300 mt-2">Left: pick the accounts and the mode, with the platforms that already went out locked. Right: what came back after posting.</figcaption>
+                </figure>
+                <p class="text-300 mb-4">
+                    Posting out is only half of it. The Monitor panel pulls every connected account back into one list: followers, the comments nobody has handled yet, and the comments that read like a client asking about price or availability. Replying, DMs and auto reply rules stay in Repliz, because rebuilding an inbox would have been weeks of work for no gain, so each row opens the exact page you need. The summary is cached for ten minutes, since a panel that hammered the API every time it opened would burn the account's quota for nothing.
+                </p>
+
+                <h3 class="fs-3 text-dark fw-bold mb-3 mt-6">What stops a bad post before it goes out</h3>
+                <p class="text-300 mb-4">
+                    An AI that writes marketing copy will eventually invent a price. For an agency that is not a typo, it is a promise to a customer, and someone has to honour it.
+                </p>
+                <p class="text-300 mb-4">
+                    So every brand has a facts file: packages, prices, contact details and portfolio links, each one with the source it came from. The writers may only use what is in it. Jules, the reviewer, then checks the finished post against four things before it can reach the Post section: that the text fits the slides, that every image is really there, that each caption is inside the platform's limit, and that no number, price or claim appears that the facts file does not back. Anything that fails is written in plain words in the panel and the post waits until it is fixed.
+                </p>
+
+                <h3 class="fs-3 text-dark fw-bold mb-3 mt-6">What a run costs</h3>
+                <p class="text-300 mb-4">
+                    The agency's first question was not about the 3D office. It was what this costs per video once it is running every day.
+                </p>
+                <p class="text-300 mb-4">
+                    Measured on real runs: research plus three ideas and three scripts comes to six hundredths of a cent. A full viral run, with research, eight pattern cards, three remakes and the captions, is about a fifth of a cent. A complete run from a trending pick through cross language remakes, the edit, QA and the finished post kit is just under half a cent. Research, video analysis and editing cost nothing at all, because they run on the machine that is already there.
+                </p>
+                <p class="text-300 mb-4">
+                    That is not luck. The prompt prefix is byte stable so the provider's cache keeps hitting it, reasoning is switched off where it buys nothing, every agent answers in JSON with its own token ceiling, research is cached for a week per topic, and the small talk in the office uses fixed lines rather than a model. On top of that sits a guard that prices every call before it is sent and refuses it if it would break the cap for the run or for the install.
                 </p>
 
                 <h3 class="fs-3 text-dark fw-bold mb-3 mt-6">The hard parts, and how I solved them</h3>
                 <p class="text-300 mb-4">
-                    Wiring twelve agents together is the easy half. The work is in the money, the footage and the machines this has to run on.
+                    Wiring twelve agents together is the easy half. The work is in the money, the footage, the accounts and the machines this has to run on.
                 </p>
                 <ul class="list-unstyled mb-5">
                     <li class="mb-4 d-flex align-items-start">
@@ -241,6 +308,13 @@
                         <div>
                             <span class="text-dark fw-bold d-block mb-1">Footage that never leaves the building.</span>
                             <span class="text-300">Agencies hold client footage they are not allowed to upload anywhere, which rules out most AI editing tools. Here the analysis and the edit run locally in Python, and only text ever reaches a model: the script, the caption, the idea. Raw takes stay on the machine they were recorded on, which is also why the whole thing costs so little to run.</span>
+                        </div>
+                    </li>
+                    <li class="mb-4 d-flex align-items-start">
+                        <i class="ri-lock-2-line text-primary fs-5 me-3 mt-1"></i>
+                        <div>
+                            <span class="text-dark fw-bold d-block mb-1">Automated posting without betting the accounts.</span>
+                            <span class="text-300">The brief wanted posts to go out on their own, and the accounts are the business. Official APIs through Repliz carry everything they can carry, the one platform they cannot is driven in a browser the owner is already signed into, and no password or token lives in the product. Every send is named, confirmed and logged, so if a platform ever asks what happened, there is an answer.</span>
                         </div>
                     </li>
                     <li class="mb-4 d-flex align-items-start">
@@ -266,15 +340,53 @@
                     </li>
                 </ul>
 
+                <h3 class="fs-3 text-dark fw-bold mb-3 mt-6">Redesigning it once it was real</h3>
+                <p class="text-300 mb-4">
+                    The first version was dark, because a 3D scene looks good on black. Once the owner used it every day, the problem showed up: the chrome competed with the office. Everything glowed, so nothing stood out, and the one thing that mattered, which is what needs you right now, was the hardest thing to find.
+                </p>
+                <p class="text-300 mb-4">
+                    So I rebuilt the interface on a warm paper ground with white surfaces on top, took the accent colours from the rooms rather than from a generic admin template, and let the scene stay the brightest, most saturated thing on screen. The redesign restyled; it did not add features. Along the way the panels got entrance motion and a focus trap, every control got a visible keyboard focus ring, text was held at the accessible contrast on every background including over the 3D scene, and the whole chrome learned to hold still when the machine asks for reduced motion.
+                </p>
+                <figure class="my-5">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="rounded-4 overflow-hidden border border-800">
+                                <img src="assets/imgs/projects/case-studies/reelhaus-studio-app-pipeline.webp" alt="The pipeline view: twelve agent cards with their role, what they do and how many jobs are in their queue, Ivy working on a lead magnet, the rest idle" width="2000" height="1188" class="img-fluid w-100" loading="lazy" decoding="async">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="rounded-4 overflow-hidden border border-800">
+                                <img src="assets/imgs/projects/case-studies/reelhaus-studio-app-room.webp" alt="A room view: the camera has flown into the Publishing office on floor 1, with a panel showing what is working, what is for you and what is done today, who is in the room, the conversation happening there, and a box to give that office an order" width="2000" height="1188" class="img-fluid w-100" loading="lazy" decoding="async">
+                            </div>
+                        </div>
+                    </div>
+                    <figcaption class="fs-7 text-300 mt-2">The same run as a pipeline, and a room you have stepped into to give that office an order directly.</figcaption>
+                </figure>
+
+                <h3 class="fs-3 text-dark fw-bold mb-3 mt-6">How I work with the client</h3>
+                <p class="text-300 mb-4">
+                    None of this was specified up front in a document and then handed over at the end. We worked in calls: I showed what was running, the owner used it in front of me, and the next piece of work came out of what they reached for and what they ignored. The posting integration, the Monitor panel and the whole light redesign all started as something said out loud in one of those calls.
+                </p>
+                <figure class="my-5">
+                    <div class="rounded-4 overflow-hidden border border-800">
+                        <img src="assets/imgs/projects/case-studies/reelhaus-studio-client-call.webp" alt="A working call on the project, with the client team and me on screen. The client's faces and names are blurred" width="1600" height="900" class="img-fluid w-100" loading="lazy" decoding="async">
+                    </div>
+                    <figcaption class="fs-7 text-300 mt-2">A working session on the project. Faces and names on the client side are blurred, since the client is not named publicly.</figcaption>
+                </figure>
+
                 <h3 class="fs-3 text-dark fw-bold mb-3 mt-6">How I write the code</h3>
                 <ul class="list-unstyled mb-5">
                     <li class="mb-3 d-flex align-items-start">
                         <i class="ri-check-line text-primary fs-5 me-3 mt-1"></i>
-                        <div><span class="text-dark fw-bold">One agent, one file, one job.</span><span class="text-300"> Research, scripts, remakes, production, QA, scheduling and publishing each live in their own module on the server, so a change to how scripts are written cannot break how videos are cut.</span></div>
+                        <div><span class="text-dark fw-bold">One agent, one file, one job.</span><span class="text-300"> Research, scripts, remakes, production, QA, scheduling, publishing and posting each live in their own module on the server, so a change to how scripts are written cannot break how videos are cut or how posts go out.</span></div>
                     </li>
                     <li class="mb-3 d-flex align-items-start">
                         <i class="ri-check-line text-primary fs-5 me-3 mt-1"></i>
-                        <div><span class="text-dark fw-bold">The model is a setting, not a decision baked into the code.</span><span class="text-300"> Each agent names the model it wants in config, so a cheaper or better model can be swapped in without touching the pipeline.</span></div>
+                        <div><span class="text-dark fw-bold">One change, one commit.</span><span class="text-300"> Small commits that each name what changed, with a type check and a smoke run against a mock server before anything lands. That is what makes it safe to ship a feature a day without a QA team behind you.</span></div>
+                    </li>
+                    <li class="mb-3 d-flex align-items-start">
+                        <i class="ri-check-line text-primary fs-5 me-3 mt-1"></i>
+                        <div><span class="text-dark fw-bold">The model is a setting, not a decision baked into the code.</span><span class="text-300"> Each agent names the model it wants in config, and the whole provider can be swapped without touching the pipeline. When a second provider arrived, the picks for each one stayed separate so a model from the wrong catalogue can never be sent.</span></div>
                     </li>
                     <li class="mb-3 d-flex align-items-start">
                         <i class="ri-check-line text-primary fs-5 me-3 mt-1"></i>
@@ -282,30 +394,13 @@
                     </li>
                     <li class="mb-3 d-flex align-items-start">
                         <i class="ri-check-line text-primary fs-5 me-3 mt-1"></i>
-                        <div><span class="text-dark fw-bold">Failures are expected, not exceptional.</span><span class="text-300"> A source that goes down, a model that returns nonsense and a video file that will not open are all normal days. Each one is caught where it happens, written to the run log and shown in the office, rather than ending the run.</span></div>
+                        <div><span class="text-dark fw-bold">Failures are expected, not exceptional.</span><span class="text-300"> A source that goes down, a model that returns nonsense, a video file that will not open and a platform that refuses an upload are all normal days. Each one is caught where it happens, turned into a sentence a human can read, and shown in the office rather than ending the run.</span></div>
                     </li>
                 </ul>
 
-                <!-- Project gallery: the product's other two views, plus the launch site. -->
-                <figure class="my-5">
-                    <div class="row g-4">
-                        <div class="col-md-6">
-                            <div class="rounded-4 overflow-hidden border border-800">
-                                <img src="assets/imgs/projects/case-studies/reelhaus-hq-app-pipeline.webp" alt="The pipeline view: twelve agent cards with their role, what they do and how many jobs are in their queue, Ivy working, Sasha and Pia waiting, the rest idle" width="1400" height="834" class="img-fluid w-100" loading="lazy" decoding="async">
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="rounded-4 overflow-hidden border border-800">
-                                <img src="assets/imgs/projects/case-studies/reelhaus-hq-app-room.webp" alt="A room view: the camera has flown into the Writers' Room on floor 3, with a panel showing what is working, what is for you and what is done today, who is in the room, and a box to give that office an order" width="1400" height="834" class="img-fluid w-100" loading="lazy" decoding="async">
-                            </div>
-                        </div>
-                    </div>
-                    <figcaption class="fs-7 text-300 mt-2">The same run as a pipeline, and a room you have stepped into to give that office an order directly.</figcaption>
-                </figure>
-
                 <figure class="my-5">
                     <div class="rounded-4 overflow-hidden border border-800">
-                        <img src="assets/imgs/projects/case-studies/reelhaus-hq-local.webp" alt="The launch site section explaining that your footage stays on your PC, with a run log showing the research and script steps, and a diagram showing that only text goes to the AI models" width="1200" height="714" class="img-fluid w-100" loading="lazy" decoding="async">
+                        <img src="assets/imgs/projects/case-studies/reelhaus-studio-local.webp" alt="The launch site section explaining that your footage stays on your PC, with a run log showing the research, script, upload, edit and caption steps, and a diagram showing that only text goes to the AI models" width="2000" height="1250" class="img-fluid w-100" loading="lazy" decoding="async">
                     </div>
                     <figcaption class="fs-7 text-300 mt-2">The launch site, which runs the product's own 3D scene rather than a recording of it.</figcaption>
                 </figure>
@@ -315,14 +410,14 @@
                     The product is in private alpha and opening through a waitlist, so what is public today is the launch site. It is worth a look for one reason: the office on it is the real scene from the app, served lazily and driven by the app's own store, so a visitor gets to use the product before being asked for an email.
                 </p>
                 <p class="text-300 mb-4">
-                    What ships is the repo, the server, the Python video toolchain and the setup guide, with the models configured per agent and the spend caps already in place.
+                    What ships is the repo, the server, the Python video toolchain, the posting integration and the setup guide, with the models configured per agent, the spend caps already in place and a scheduled task that starts the whole thing at logon. The owner opens one window and the team is already at work.
                 </p>
 
                 <h3 class="fs-3 text-dark fw-bold mb-3 mt-6">What you get when you work with me</h3>
                 <ul class="list-unstyled mb-5">
                     <li class="mb-3 d-flex align-items-start">
                         <i class="ri-checkbox-circle-line text-primary fs-5 me-3 mt-1"></i>
-                        <div><span class="text-dark fw-bold">A product, not a prompt.</span><span class="text-300"> Interface, pipeline, storage, cost control and delivery, built to work together from the first day.</span></div>
+                        <div><span class="text-dark fw-bold">A product, not a prompt.</span><span class="text-300"> Interface, pipeline, storage, cost control, posting and delivery, built to work together from the first day.</span></div>
                     </li>
                     <li class="mb-3 d-flex align-items-start">
                         <i class="ri-checkbox-circle-line text-primary fs-5 me-3 mt-1"></i>
@@ -330,7 +425,7 @@
                     </li>
                     <li class="mb-3 d-flex align-items-start">
                         <i class="ri-checkbox-circle-line text-primary fs-5 me-3 mt-1"></i>
-                        <div><span class="text-dark fw-bold">Your files stay yours.</span><span class="text-300"> Heavy media work runs locally by design, so client footage never has to be uploaded to a third party.</span></div>
+                        <div><span class="text-dark fw-bold">Your files and your accounts stay yours.</span><span class="text-300"> Heavy media work runs locally by design, posting goes through official connections, and no platform password ever lives in the product.</span></div>
                     </li>
                     <li class="mb-3 d-flex align-items-start">
                         <i class="ri-checkbox-circle-line text-primary fs-5 me-3 mt-1"></i>
@@ -346,12 +441,12 @@
                             <p class="fs-7 text-white-50 mb-0">Agents in one run, each with its own job and model</p>
                         </div>
                         <div class="col-4">
-                            <h3 class="ds-4 text-white-keep fw-bold mb-1">2</h3>
-                            <p class="fs-7 text-white-50 mb-0">Steps that still need you: record and approve</p>
+                            <h3 class="ds-4 text-white-keep fw-bold mb-1">7</h3>
+                            <p class="fs-7 text-white-50 mb-0">Platforms one approval can post to, on official connections</p>
                         </div>
                         <div class="col-4">
-                            <h3 class="ds-4 text-white-keep fw-bold mb-1">5</h3>
-                            <p class="fs-7 text-white-50 mb-0">Open weight models, picked per agent and swappable</p>
+                            <h3 class="ds-4 text-white-keep fw-bold mb-1">&lt;$0.005</h3>
+                            <p class="fs-7 text-white-50 mb-0">Measured model cost of a full run, from trend to post kit</p>
                         </div>
                     </div>
                 </div>
