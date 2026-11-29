@@ -64,6 +64,7 @@ const assetSources = [
     'src/assets/imgs/**/*',
     'src/assets/img/**/*',
     'src/assets/js/**/*',
+    'src/assets/video/**/*',
     '!src/assets/**/*.map',
 ];
 // Copy other resource files
