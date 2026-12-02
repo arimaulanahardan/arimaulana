@@ -69,6 +69,11 @@
 	=           Aos Active       =
     =============================================*/
     function aosAnimation() {
+        // A page that uses none of these leaves the library out (see
+        // scripts-lite.html); initAll() runs these in order, so without the
+        // guard the first missing one throws and every init after it,
+        // masonryFillter() included, never runs.
+        if (typeof AOS === 'undefined') return;
         AOS.init({
             duration: 1000,
             mirror: true,
@@ -101,6 +106,7 @@
 	=    		Magnific Popup		      =
     =============================================*/
     function magnificPopup() {
+        if (typeof $.fn.magnificPopup !== 'function') return;
         $('.popup-image').magnificPopup({
             type: 'image',
             gallery: {
@@ -298,6 +304,7 @@
         }
     }
     function customSwiper() {
+        if (typeof Swiper === 'undefined') return;
         const sliderone = new Swiper('.slider-one', {
             slidesPerView: 2,
             spaceBetween: 20,
@@ -409,6 +416,7 @@
         });
     }
     function carauselScroll() {
+        if (typeof $.fn.carouselTicker !== 'function') return;
         $('.carouselTicker-left').each(function () {
             $(this).carouselTicker({
                 direction: 'prev',
@@ -425,6 +433,7 @@
         });
     }
     function odometerCounter() {
+        if (typeof $.fn.appear !== 'function') return;
         if ($('.odometer').length > 0) {
             $('.odometer').appear(function (e) {
                 var odo = $('.odometer');
