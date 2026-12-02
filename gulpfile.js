@@ -361,7 +361,10 @@ function webpSize(buf) {
     return null;
 }
 
-const SHOWCASE_PREFIX = 'assets/imgs/templates/showcase/';
+// Both template types are stamped: the landing page screenshots sit in their
+// own folder, and without their dimensions masonry lays that tab out against
+// zero-height cards and leaves holes until every image has loaded.
+const SHOWCASE_PREFIXES = ['assets/imgs/templates/showcase/', 'assets/imgs/templates/showcase-lp/'];
 
 function stampShowcaseDimensions(done) {
     const file = path.join(__dirname, 'dist', 'templates.html');
@@ -378,7 +381,7 @@ function stampShowcaseDimensions(done) {
     html = html.replace(/<img\b[^>]*>/g, function (tag) {
         if (tag.indexOf('width=') !== -1) return tag;
         const m = tag.match(/src="([^"]+)"/);
-        if (!m || m[1].indexOf(SHOWCASE_PREFIX) !== 0) return tag;
+        if (!m || !SHOWCASE_PREFIXES.some(function (p) { return m[1].indexOf(p) === 0; })) return tag;
 
         const rel = m[1];
         if (!cache.has(rel)) {

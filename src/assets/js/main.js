@@ -138,7 +138,9 @@
             // a visible snap when it finally initializes.
             var $grid = $($filter).isotope({
                 itemSelector: $filterItem,
-                filter: '*',
+                // data-type is the template type the page opens on (see the type
+                // tabs below); without it the grid starts showing everything.
+                filter: $($filter).attr('data-type') || '*',
                 // Cards swap into place instead of flying and scaling there;
                 // the only motion on a filter is the short grid fade below.
                 transitionDuration: 0,
@@ -199,23 +201,53 @@
                 if (relayoutPending && !relayoutTimer) runRelayout();
             });
 
-            // filter items on button click
-            $($filterMenu).on('click', 'button', function () {
-                var filterValue = $(this).attr('data-filter');
+            // The templates page keeps two kinds of template in one grid and
+            // picks between them with tabs, so a filter there is two choices at
+            // once: the open type and the chosen category. Isotope takes that as
+            // one selector ('.t-website.property'). A grid without data-type
+            // (every other page) has no type part and filters as it always did.
+            function applyFilter() {
+                var type = $grid.attr('data-type') || '';
+                var category = $grid.attr('data-category') || '*';
                 isArranging = true;
                 $grid.isotope({
-                    filter: filterValue,
+                    filter: category === '*' ? type || '*' : type + category,
                 });
                 // Restart the fade on every click (see .is-fading-in).
                 $grid.removeClass('is-fading-in');
                 void $grid[0].offsetWidth;
                 $grid.addClass('is-fading-in');
+            }
+
+            // filter items on button click
+            $($filterMenu).on('click', 'button', function () {
+                $grid.attr('data-category', $(this).attr('data-filter'));
+                applyFilter();
             });
             // Menu Active Class
             $($filterMenu).on('click', 'button', function (event) {
                 event.preventDefault();
                 $(this).addClass('active');
                 $(this).siblings('.active').removeClass('active');
+            });
+
+            // Type tabs: swap which category row is on show, reset it to All so
+            // the counts next to the buttons always describe what is listed, and
+            // re-filter. The cards for both types stay in the HTML, so the
+            // switch is instant and every card is still there for a crawler.
+            $('.template-type').on('click', 'button[data-type]', function () {
+                var type = $(this).attr('data-type');
+                $(this).addClass('active').attr('aria-selected', 'true');
+                $(this).siblings('[data-type]').removeClass('active').attr('aria-selected', 'false');
+                $('[data-type-menu]').each(function () {
+                    var mine = $(this).attr('data-type-menu') === type;
+                    this.hidden = !mine;
+                    if (mine) {
+                        $(this).find('button').removeClass('active').first().addClass('active');
+                    }
+                });
+                $grid.attr('data-type', type).attr('data-category', '*');
+                applyFilter();
             });
         }
     }

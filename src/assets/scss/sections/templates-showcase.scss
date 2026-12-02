@@ -116,6 +116,76 @@
         }
     }
 
+    // Template type tabs: a full site and a single landing page are different
+    // jobs, so they are two tabs rather than two more categories. The rail is
+    // neutral and only the open tab is filled, so it reads as one choice above
+    // the category row rather than a second row of filters.
+    .template-type {
+        gap: 6px;
+        width: fit-content;
+        max-width: 100%;
+        margin-inline: auto;
+        padding: 6px;
+        border-radius: 999px;
+        background: var(--tc-neutral-1000);
+        border: 1px solid rgba(128, 128, 128, 0.18);
+    }
+    .btn-type {
+        --bs-btn-padding-x: 20px;
+        --bs-btn-padding-y: 12px;
+        --bs-btn-font-size: 15px;
+        --bs-btn-font-weight: 600;
+        --bs-btn-line-height: 1;
+        --bs-btn-color: var(--tc-neutral-0);
+        --bs-btn-bg: transparent;
+        --bs-btn-border-color: transparent;
+        border: 0 !important;
+        border-radius: 999px !important;
+        white-space: nowrap;
+
+        &.active,
+        &:hover {
+            color: #ffffff;
+            background: var(--tc-linear-1);
+        }
+        &.active .btn-type__count {
+            color: rgba(255, 255, 255, 0.75);
+        }
+    }
+    .btn-type__count,
+    .btn-filter__count {
+        font-size: 12px;
+        font-weight: 500;
+        opacity: 0.7;
+    }
+
+    // Every card carries three badge slots, but a template only has one real
+    // tag plus "Responsive". The third stays empty rather than being filled
+    // with something invented, so hide it instead of showing an empty pill.
+    .badge:empty {
+        display: none;
+    }
+
+    @media (max-width: 575.98px) {
+        .template-type {
+            width: 100%;
+            gap: 4px;
+            padding: 4px;
+        }
+        .btn-type {
+            flex: 1;
+            justify-content: center;
+            --bs-btn-padding-x: 8px;
+            --bs-btn-font-size: 13px;
+            white-space: normal;
+            text-align: center;
+            line-height: 1.25;
+        }
+        .btn-type__count {
+            display: none;
+        }
+    }
+
     // Tech stack badge colors — mixed palette
     .badge-purple {
         background: rgba(99, 102, 241, 0.15);
