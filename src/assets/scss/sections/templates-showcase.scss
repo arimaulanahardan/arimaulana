@@ -159,6 +159,37 @@
         opacity: 0.7;
     }
 
+    // A card past the current page. This has to be display:none and not just
+    // visibility, so the browser neither lays the card out nor fetches its
+    // lazy image; that is the whole point of paging the grid (see main.js).
+    // !important because Isotope writes display:block inline on a card it has
+    // revealed, and a card can be paged out again by the next filter click.
+    .filter-item.is-paged-out {
+        display: none !important;
+    }
+
+    .template-showmore {
+        .btn {
+            padding-left: 28px;
+            padding-right: 28px;
+        }
+
+        // The count of cards still behind the button. Empty when there are
+        // none left, and the button itself is hidden by then.
+        .template-showmore__left {
+            font-weight: 500;
+            opacity: 0.75;
+
+            &:not(:empty)::before {
+                content: '(';
+            }
+
+            &:not(:empty)::after {
+                content: ')';
+            }
+        }
+    }
+
     // Every card carries three badge slots, but a template only has one real
     // tag plus "Responsive". The third stays empty rather than being filled
     // with something invented, so hide it instead of showing an empty pill.

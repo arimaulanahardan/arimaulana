@@ -5666,5 +5666,14 @@
                 }
             ])
         </div>
+        <!-- Show more: the grid opens with one page of cards and grows on
+             request. All 400 cards sit in the HTML either way, so a crawler
+             still sees every one; this only stops the browser laying out two
+             hundred of them at once and fetching their images (see main.js). -->
+        <div class="template-showmore text-center mt-6">
+            <button class="btn btn-gradient" type="button" data-showmore>
+                Show more <span class="template-showmore__left"></span>
+            </button>
+        </div>
     </div>
 </div>

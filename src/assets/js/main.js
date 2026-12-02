@@ -133,14 +133,51 @@
             $filterItem = '.filter-item',
             $filterMenu = '.filter-menu-active';
         if ($($filter).length > 0 && typeof $.fn.isotope === 'function') {
+            var $gridEl = $($filter);
+            // The templates grid holds 400 cards, and handing every one to
+            // Isotope laid out 200 at a time: a tab switch froze a mid phone
+            // for nearly three seconds, and because Isotope stacks the cards on
+            // one spot before it positions them the browser counted the lot as
+            // on screen and pulled 7 MB of supposedly lazy images at once. So
+            // this grid shows a page at a time. Cards past the page carry
+            // .is-paged-out, which is display:none, so they are never laid out
+            // and never fetch their image until Show more asks for them. Every
+            // other grid on the site has no data-type and still arrives whole.
+            var PAGE_SIZE = 12;
+            var isPaged = $gridEl.is('[data-type]');
+            var shown = PAGE_SIZE;
+            var $showMore = $('.template-showmore');
+            var $showMoreLeft = $showMore.find('.template-showmore__left');
+
+            // The open type and the chosen category are one Isotope selector
+            // ('.t-website.property'). A grid without data-type has no type
+            // part and filters on the category alone, as it always did.
+            function selector() {
+                var type = $gridEl.attr('data-type') || '';
+                var category = $gridEl.attr('data-category') || '*';
+                return category === '*' ? type || '*' : type + category;
+            }
+
+            // Page out everything past the current page, tell Show more how many
+            // are still behind it, and hand back the selector to filter on.
+            function pageSelector() {
+                var sel = selector();
+                var $items = $gridEl.find($filterItem);
+                var $matches = sel === '*' ? $items : $items.filter(sel);
+                $items.removeClass('is-paged-out');
+                $matches.slice(shown).addClass('is-paged-out');
+                var left = Math.max(0, $matches.length - shown);
+                $showMoreLeft.text(left ? left : '');
+                $showMore.toggleClass('d-none', left === 0);
+                return (sel === '*' ? '*' : sel) + ':not(.is-paged-out)';
+            }
+
             // Init immediately so filter buttons work right away —
             // waiting for imagesLoaded delays interactivity and causes
             // a visible snap when it finally initializes.
-            var $grid = $($filter).isotope({
+            var $grid = $gridEl.isotope({
                 itemSelector: $filterItem,
-                // data-type is the template type the page opens on (see the type
-                // tabs below); without it the grid starts showing everything.
-                filter: $($filter).attr('data-type') || '*',
+                filter: isPaged ? pageSelector() : selector(),
                 // Cards swap into place instead of flying and scaling there;
                 // the only motion on a filter is the short grid fade below.
                 transitionDuration: 0,
@@ -180,7 +217,15 @@
                 }, 150);
             }
 
-            $grid.imagesLoaded().progress(scheduleRelayout);
+            // Everything except the paged grid. imagesLoaded reports a load by
+            // pointing a proxy Image at every img it is handed, so on the
+            // templates page it fetched all 400 showcase files itself and undid
+            // the paging: 7 MB pulled for the 12 cards on screen. Those images
+            // carry the width and height the build stamps on them, so each card
+            // reserves its height before the image lands and a relayout per
+            // image buys nothing there; the observer and the font hook below
+            // still catch a card that really does change size.
+            if (!isPaged) $grid.imagesLoaded().progress(scheduleRelayout);
 
             // On a slow phone the grid is laid out while the web font and the
             // stylesheet are still landing. The cards then shrink, but their
@@ -201,23 +246,24 @@
                 if (relayoutPending && !relayoutTimer) runRelayout();
             });
 
-            // The templates page keeps two kinds of template in one grid and
-            // picks between them with tabs, so a filter there is two choices at
-            // once: the open type and the chosen category. Isotope takes that as
-            // one selector ('.t-website.property'). A grid without data-type
-            // (every other page) has no type part and filters as it always did.
-            function applyFilter() {
-                var type = $grid.attr('data-type') || '';
-                var category = $grid.attr('data-category') || '*';
+            // A filter or a tab click starts the list again at page one. Show
+            // more keeps the page it has grown to and skips the fade, so the
+            // cards already on screen do not blink each time the list grows.
+            function applyFilter(keepPage) {
+                if (!keepPage) shown = PAGE_SIZE;
                 isArranging = true;
-                $grid.isotope({
-                    filter: category === '*' ? type || '*' : type + category,
-                });
+                $grid.isotope({ filter: isPaged ? pageSelector() : selector() });
+                if (keepPage) return;
                 // Restart the fade on every click (see .is-fading-in).
                 $grid.removeClass('is-fading-in');
                 void $grid[0].offsetWidth;
                 $grid.addClass('is-fading-in');
             }
+
+            $showMore.on('click', '[data-showmore]', function () {
+                shown += PAGE_SIZE;
+                applyFilter(true);
+            });
 
             // filter items on button click
             $($filterMenu).on('click', 'button', function () {
@@ -788,7 +834,16 @@
     $(window).on('load', function () {
         preloader();
         if (typeof $.fn.isotope === 'function') {
-            $('.masonry-active').isotope('layout');
+            // Only a grid masonryFillter() has already set up. Every script on
+            // the page is deferred, so jQuery schedules its ready callback on a
+            // timeout; since the templates grid stopped waiting on 7 MB of
+            // images, load fires about 30 ms after DOMContentLoaded and on a
+            // slow phone it gets in before that callback runs. Isotope then
+            // logs an error for a method call on a grid it has not built yet.
+            // A grid initialized after this lays itself out on init anyway.
+            $('.masonry-active').each(function () {
+                if ($(this).data('isotope')) $(this).isotope('layout');
+            });
         }
     });
 })(jQuery);
