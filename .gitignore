@@ -113,3 +113,9 @@ $RECYCLE.BIN/
 
 # Template screenshot originals (converted to webp in src/assets/imgs/templates/showcase)
 .template-originals/
+
+# Vercel CLI link (holds the project and org ids)
+.vercel
+
+.vercel
+.env*
