@@ -38,8 +38,10 @@
                  the column on the left; they are still a list with real names,
                  so a screen reader and the keyboard get the same information a
                  sighted visitor does. The drift is CSS (see hero-orbit.scss);
-                 main.js only adds the entrance and holds it when offscreen. -->
-            <div class="col-lg-6 col-md-12">
+                 main.js only adds the entrance and holds it when offscreen.
+                 Desktop only, by request: below 992px the hero is the copy and
+                 the two buttons alone, and the stack is not shown at all. -->
+            <div class="col-lg-6 d-none d-lg-block">
                 <div class="hero-orbit" data-hero-orbit>
                     <div class="hero-orbit__path hero-orbit__path--outer" aria-hidden="true"></div>
                     <div class="hero-orbit__path hero-orbit__path--inner" aria-hidden="true"></div>

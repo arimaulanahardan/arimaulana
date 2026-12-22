@@ -284,45 +284,6 @@
     }
 }
 
-// Below lg the figure moves under the copy, so it is sized for a phone rather
-// than hidden: the stack is content, and dropping it would cost a phone
-// visitor the whole list.
-@media (max-width: 991.98px) {
-    .hero-orbit {
-        --orbit-size: 320px;
-        --orbit-outer: 128px;
-        --orbit-inner: 72px;
-
-        &__core {
-            width: 76px;
-            height: 76px;
-            margin: -38px 0 0 -38px;
-            border-radius: 20px;
-
-            img {
-                width: 34px;
-                height: 34px;
-            }
-        }
-
-        &__chip {
-            top: -22px;
-            left: -22px;
-        }
-
-        &__face {
-            width: 44px;
-            height: 44px;
-            border-radius: 13px;
-
-            img {
-                width: 24px;
-                height: 24px;
-            }
-        }
-    }
-}
-
 // The composition is the point, not the travel: reduced motion keeps every
 // tile exactly where it sits and still reveals a label on hover and focus.
 @media (prefers-reduced-motion: reduce) {
