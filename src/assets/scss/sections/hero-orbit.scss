@@ -219,11 +219,12 @@
         outline: none;
     }
 
-    // Hovering the figure, or scrolling it out of view, holds the drift. Both
-    // rings and both counter-rotations stop on the same frame, so nothing
-    // drifts out of alignment.
-    &:hover &__ring,
-    &:hover &__chip,
+    // The drift only ever stops when nobody can see it: scrolled out of view
+    // or the tab in the background. A pointer over the figure does not stop it
+    // (asked for), so the label has to be readable on a tile that is still
+    // moving; at 64s and 46s per turn it travels a few pixels while it is read.
+    // Both rings and both counter-rotations stop on the same frame, so they
+    // resume still aligned.
     &.is-held &__ring,
     &.is-held &__chip {
         animation-play-state: paused;
