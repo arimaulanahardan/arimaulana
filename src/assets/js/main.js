@@ -164,6 +164,122 @@
                 return category === '*' ? type || '*' : type + category;
             }
 
+            // There are 1057 templates and only the first 200 of each type are
+            // in the HTML. Putting all of them there measured 22,537 DOM nodes,
+            // and on a 4x throttled CPU one task blocked for 13.5 s and a tab
+            // click took 1.8 s, because Isotope walks every item it owns on
+            // every filter. At 400 the same click is 137 ms. So the rest live
+            // in the JSON named by data-extra and become real cards only as a
+            // visitor pages or filters into them.
+            var extraUrl = $gridEl.attr('data-extra');
+            var catalog = null;
+            var catalogPromise = null;
+
+            function typeKey() {
+                return ($gridEl.attr('data-type') || '') === '.t-lp' ? 'lp' : 'website';
+            }
+
+            // The true size of the current selection, read off the active
+            // filter button. The build writes those counts from the same data
+            // that produced the cards, so Show more can say how many are really
+            // left before the extra list has been fetched at all.
+            function activeTotal() {
+                var txt = $('[data-type-menu]').not('[hidden]').find('button.active .btn-filter__count').text();
+                var n = parseInt(txt, 10);
+                return isNaN(n) ? null : n;
+            }
+
+            function matchCount() {
+                var sel = selector();
+                var $items = $gridEl.find($filterItem);
+                return (sel === '*' ? $items : $items.filter(sel)).length;
+            }
+
+            function loadCatalog() {
+                if (catalog) return $.Deferred().resolve(catalog).promise();
+                if (!extraUrl || typeof window.fetch !== 'function') {
+                    return $.Deferred().resolve(null).promise();
+                }
+                if (!catalogPromise) {
+                    catalogPromise = Promise.resolve(
+                        window
+                            .fetch(extraUrl)
+                            .then(function (r) {
+                                if (!r.ok) throw new Error('HTTP ' + r.status);
+                                return r.json();
+                            })
+                            .then(function (data) {
+                                catalog = data;
+                                return data;
+                            })
+                            .catch(function (err) {
+                                // The inline cards still work; only the tail is lost.
+                                console.warn('[templates] extra list unavailable:', err.message);
+                                catalogPromise = null;
+                                return null;
+                            }),
+                    );
+                }
+                return catalogPromise;
+            }
+
+            // Mirrors template-card.html. Keep the two in step.
+            function renderCard(e, typeClass) {
+                var el = document.createElement('div');
+                el.className = 'filter-item col-lg-6 col-12 ' + typeClass + ' ' + e.c;
+                el.setAttribute('data-tid', e.i);
+                el.innerHTML =
+                    '<div class="project-item blog-card rounded-4 overflow-hidden position-relative p-md-4 p-3 bg-white mb-6">' +
+                    '<div class="blog-card__image position-relative">' +
+                    '<div class="zoom-img rounded-3 overflow-hidden">' +
+                    '<img class="w-100" src="' + e.g + '" alt="' + e.t + '" width="' + e.w + '" height="' + e.h + '" loading="lazy" decoding="async" />' +
+                    '<a class="position-absolute bottom-0 start-0 m-3 text-white-keep btn btn-gradient fw-medium rounded-3 px-3 py-2" href="' + e.u + '" target="_blank" rel="noopener noreferrer">' + e.k + '</a>' +
+                    '<a href="' + e.u + '" target="_blank" rel="noopener noreferrer" class="template-preview-overlay rounded-3"><i class="ri-eye-line"></i> Preview</a>' +
+                    '</div></div>' +
+                    '<div class="blog-card__content mt-4">' +
+                    '<h3 class="fw-semibold mb-1">' + e.t + '</h3>' +
+                    '<p class="text-300 mb-3">' + e.d + '</p>' +
+                    '<div class="d-flex flex-wrap gap-2 mb-3">' +
+                    '<span class="badge fw-medium rounded-3 px-2 py-1 fs-7 badge-blue">' + e.b + '</span>' +
+                    '<span class="badge fw-medium rounded-3 px-2 py-1 fs-7 badge-green">Responsive</span>' +
+                    '</div>' +
+                    '<div class="d-flex align-items-center justify-content-between gap-2">' +
+                    '<a href="' + e.u + '" target="_blank" rel="noopener noreferrer" class="btn btn-outline-secondary btn-preview btn-sm d-inline-flex align-items-center justify-content-center gap-2"><i class="ri-eye-line"></i> <span class="d-none d-sm-inline">Preview</span></a>' +
+                    '<a href="#contact" class="btn btn-gradient btn-sm d-inline-flex align-items-center gap-1">Want to build like this? <i class="ri-arrow-right-up-line"></i></a>' +
+                    '</div></div></div>';
+                return el;
+            }
+
+            // Build whatever the current page needs and the DOM does not have
+            // yet. Only up to `shown`, so the grid grows a page at a time
+            // instead of jumping back to a thousand nodes on the first click.
+            function fillGaps() {
+                if (!catalog) return 0;
+                var key = typeKey();
+                var list = catalog[key] || [];
+                var cat = ($gridEl.attr('data-category') || '*').replace(/^\./, '');
+                var typeClass = key === 'lp' ? 't-lp' : 't-website';
+                var frag = document.createDocumentFragment();
+                var added = [];
+
+                for (var i = 0, picked = 0; i < list.length && picked < shown; i++) {
+                    if (cat !== '*' && list[i].c !== cat) continue;
+                    picked++;
+                    if ($gridEl.find('[data-tid="' + list[i].i + '"]').length) continue;
+                    var el = renderCard(list[i], typeClass);
+                    frag.appendChild(el);
+                    added.push(el);
+                }
+                if (!added.length) return 0;
+
+                $gridEl.append(frag);
+                $grid.isotope('appended', $(added));
+                if (window.ResizeObserver && cardObserver) {
+                    for (var j = 0; j < added.length; j++) cardObserver.observe(added[j]);
+                }
+                return added.length;
+            }
+
             // Page out everything past the current page, tell Show more how many
             // are still behind it, and hand back the selector to filter on.
             function pageSelector() {
@@ -172,7 +288,11 @@
                 var $matches = sel === '*' ? $items : $items.filter(sel);
                 $items.removeClass('is-paged-out');
                 $matches.slice(shown).addClass('is-paged-out');
-                var left = Math.max(0, $matches.length - shown);
+                // Count against the real total, not the slice of it that
+                // happens to be in the DOM, or the button would disappear while
+                // hundreds of templates were still waiting in the extra list.
+                var total = activeTotal();
+                var left = Math.max(0, (total === null ? $matches.length : total) - shown);
                 $showMoreLeft.text(left ? left : '');
                 $showMore.toggleClass('d-none', left === 0);
                 return (sel === '*' ? '*' : sel) + ':not(.is-paged-out)';
@@ -255,8 +375,7 @@
             // A filter or a tab click starts the list again at page one. Show
             // more keeps the page it has grown to and skips the fade, so the
             // cards already on screen do not blink each time the list grows.
-            function applyFilter(keepPage) {
-                if (!keepPage) shown = PAGE_SIZE;
+            function arrange(keepPage) {
                 isArranging = true;
                 $grid.isotope({ filter: isPaged ? pageSelector() : selector() });
                 if (keepPage) return;
@@ -266,21 +385,38 @@
                 $grid.addClass('is-fading-in');
             }
 
+            function applyFilter(keepPage) {
+                if (!keepPage) shown = PAGE_SIZE;
+                // Only reach for the network when this page actually needs a
+                // card the DOM does not hold. Every click that the inline 400
+                // can already answer stays synchronous and as quick as before.
+                var total = activeTotal();
+                var need = total === null ? shown : Math.min(shown, total);
+                if (isPaged && extraUrl && matchCount() < need) {
+                    loadCatalog().then(function () {
+                        fillGaps();
+                        arrange(keepPage);
+                    });
+                    return;
+                }
+                arrange(keepPage);
+            }
+
             $showMore.on('click', '[data-showmore]', function () {
                 shown += PAGE_SIZE;
                 applyFilter(true);
             });
 
-            // filter items on button click
-            $($filterMenu).on('click', 'button', function () {
-                $grid.attr('data-category', $(this).attr('data-filter'));
-                applyFilter();
-            });
-            // Menu Active Class
+            // One handler, and the active class moves first: applyFilter reads
+            // the total off the active button, so splitting these in two had
+            // the first click on a category still reporting the previous
+            // button's count ("Show more 524" on a category of 64).
             $($filterMenu).on('click', 'button', function (event) {
                 event.preventDefault();
                 $(this).addClass('active');
                 $(this).siblings('.active').removeClass('active');
+                $grid.attr('data-category', $(this).attr('data-filter'));
+                applyFilter();
             });
 
             // Type tabs: swap which category row is on show, reset it to All so
