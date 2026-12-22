@@ -1,0 +1,333 @@
+// The hero's right-hand figure: the stack orbiting the mark it builds for.
+//
+// These tiles used to sit as a static row in the left column under "+ 3 years
+// building products for founders". They carry real information (the stack), so
+// moving them here keeps them as a list with real names rather than decoration:
+// every tile is a <li> with an alt text and a label that also shows on focus.
+//
+// Four nested elements, each with exactly one job, so no two transforms fight:
+//   .hero-orbit__ring   the slow drift
+//   .hero-orbit__slot   where on the circle this tile sits  (static)
+//   .hero-orbit__chip   cancels the drift so the logo stays upright
+//   .hero-orbit__face   left free for the entrance in main.js
+//
+// The drift is CSS, so it survives a failed script. main.js only adds the
+// entrance and pauses the whole thing when the hero scrolls away.
+
+// The greeting line, with the portrait that used to be the full-height cutout
+// on the right. At 40px it reads as a byline rather than a photograph, which
+// is the whole reason it moved here.
+.hero-intro {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+
+    &__avatar {
+        flex: none;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        object-fit: cover;
+        // One ring, not a ring plus a shadow: elevation gets declared once.
+        box-shadow: 0 0 0 1px var(--tc-neutral-800);
+    }
+}
+
+.hero-orbit {
+    --orbit-size: 520px;
+    --orbit-outer: 208px;
+    --orbit-inner: 118px;
+
+    position: relative;
+    width: var(--orbit-size);
+    height: var(--orbit-size);
+    max-width: 100%;
+    margin-inline: auto;
+
+    // A low-alpha brand tint reads correctly on the light surface and on the
+    // dark one, so the figure needs no second theme.
+    --orbit-line: rgba(110, 78, 242, 0.22);
+    --orbit-glow: rgba(110, 78, 242, 0.18);
+
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 14%;
+        border-radius: 50%;
+        background: radial-gradient(circle, var(--orbit-glow) 0%, rgba(110, 78, 242, 0) 68%);
+        pointer-events: none;
+    }
+
+    &__path {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        border: 1px solid var(--orbit-line);
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        pointer-events: none;
+
+        &--outer {
+            width: calc(var(--orbit-outer) * 2);
+            height: calc(var(--orbit-outer) * 2);
+        }
+
+        &--inner {
+            width: calc(var(--orbit-inner) * 2);
+            height: calc(var(--orbit-inner) * 2);
+            border-style: dashed;
+            opacity: 0.7;
+        }
+    }
+
+    // The mark at the centre: the thing the tools are pointed at.
+    &__core {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 104px;
+        height: 104px;
+        margin: -52px 0 0 -52px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 26px;
+        background: var(--tc-neutral-900);
+        // Border only. The glow behind the figure already carries the depth,
+        // and a hairline under a wide shadow is the ghost card.
+        border: 1px solid var(--tc-neutral-800);
+
+        img {
+            width: 48px;
+            height: 48px;
+        }
+    }
+
+    // Owned by the entrance in main.js; the rings themselves cannot carry it
+    // because their own transform is driven by the drift keyframes.
+    &__rings {
+        position: absolute;
+        inset: 0;
+        transform-origin: 50% 50%;
+    }
+
+    &__ring {
+        position: absolute;
+        inset: 0;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        transform-origin: 50% 50%;
+        animation-timing-function: linear;
+        animation-iteration-count: infinite;
+
+        &--outer {
+            animation-name: heroOrbitSpin;
+            animation-duration: 64s;
+        }
+
+        &--inner {
+            animation-name: heroOrbitSpinBack;
+            animation-duration: 46s;
+        }
+    }
+
+    &__slot {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
+        transform: rotate(var(--angle)) translateY(calc(-1 * var(--r)));
+    }
+
+    // Cancels both the tile's own angle and the ring's drift, so the logo is
+    // always upright. The duration has to match its ring exactly.
+    &__chip {
+        position: absolute;
+        top: -28px;
+        left: -28px;
+        animation-timing-function: linear;
+        animation-iteration-count: infinite;
+    }
+
+    &__ring--outer &__chip {
+        animation-name: heroOrbitUprightCW;
+        animation-duration: 64s;
+    }
+
+    &__ring--inner &__chip {
+        animation-name: heroOrbitUprightCCW;
+        animation-duration: 46s;
+    }
+
+    // Free for the entrance tween; nothing else writes to this transform.
+    &__face {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 56px;
+        height: 56px;
+        border-radius: 16px;
+        background: var(--tc-neutral-900);
+        border: 1px solid var(--tc-neutral-800);
+        transition: border-color 0.25s ease, box-shadow 0.25s ease;
+
+        img {
+            width: 30px;
+            height: 30px;
+        }
+    }
+
+    &__label {
+        position: absolute;
+        top: calc(100% + 9px);
+        left: 50%;
+        transform: translate(-50%, 4px);
+        padding: 4px 11px;
+        border-radius: 999px;
+        white-space: nowrap;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        line-height: 1.4;
+        color: var(--tc-neutral-0);
+        background: var(--tc-neutral-900);
+        border: 1px solid var(--tc-neutral-800);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    // One reveal for pointer and keyboard alike.
+    &__item:hover &__face,
+    &__item:focus-visible &__face {
+        border-color: transparent;
+        box-shadow: 0 0 0 1.5px rgba(110, 78, 242, 0.55), 0 14px 30px rgba(50, 35, 110, 0.2);
+    }
+
+    &__item:hover &__label,
+    &__item:focus-visible &__label {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+
+    &__item {
+        position: relative;
+        display: block;
+        outline: none;
+    }
+
+    // Hovering the figure, or scrolling it out of view, holds the drift. Both
+    // rings and both counter-rotations stop on the same frame, so nothing
+    // drifts out of alignment.
+    &:hover &__ring,
+    &:hover &__chip,
+    &.is-held &__ring,
+    &.is-held &__chip {
+        animation-play-state: paused;
+    }
+}
+
+// In the dark theme --tc-neutral-800 (#24242d) is darker than the tile surface
+// it is supposed to outline, so the tiles dissolve into the page and the whole
+// figure reads as a smudge. The figure needs its own hairline and a brighter
+// orbit line here; everywhere else the shared tokens are correct.
+[data-bs-theme='dark'] .hero-orbit {
+    --orbit-line: rgba(163, 139, 255, 0.3);
+    --orbit-glow: rgba(110, 78, 242, 0.3);
+
+    .hero-orbit__core,
+    .hero-orbit__face,
+    .hero-orbit__label {
+        border-color: rgba(255, 255, 255, 0.13);
+    }
+}
+
+@keyframes heroOrbitSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes heroOrbitSpinBack {
+    to {
+        transform: rotate(-360deg);
+    }
+}
+
+@keyframes heroOrbitUprightCW {
+    from {
+        transform: rotate(calc(-1 * var(--angle)));
+    }
+    to {
+        transform: rotate(calc(-1 * var(--angle) - 360deg));
+    }
+}
+
+@keyframes heroOrbitUprightCCW {
+    from {
+        transform: rotate(calc(-1 * var(--angle)));
+    }
+    to {
+        transform: rotate(calc(-1 * var(--angle) + 360deg));
+    }
+}
+
+// This project writes plain media queries rather than Bootstrap's mixins.
+@media (max-width: 1199.98px) {
+    .hero-orbit {
+        --orbit-size: 440px;
+        --orbit-outer: 176px;
+        --orbit-inner: 100px;
+    }
+}
+
+// Below lg the figure moves under the copy, so it is sized for a phone rather
+// than hidden: the stack is content, and dropping it would cost a phone
+// visitor the whole list.
+@media (max-width: 991.98px) {
+    .hero-orbit {
+        --orbit-size: 320px;
+        --orbit-outer: 128px;
+        --orbit-inner: 72px;
+
+        &__core {
+            width: 76px;
+            height: 76px;
+            margin: -38px 0 0 -38px;
+            border-radius: 20px;
+
+            img {
+                width: 34px;
+                height: 34px;
+            }
+        }
+
+        &__chip {
+            top: -22px;
+            left: -22px;
+        }
+
+        &__face {
+            width: 44px;
+            height: 44px;
+            border-radius: 13px;
+
+            img {
+                width: 24px;
+                height: 24px;
+            }
+        }
+    }
+}
+
+// The composition is the point, not the travel: reduced motion keeps every
+// tile exactly where it sits and still reveals a label on hover and focus.
+@media (prefers-reduced-motion: reduce) {
+    .hero-orbit__ring,
+    .hero-orbit__chip {
+        animation: none !important;
+    }
+}

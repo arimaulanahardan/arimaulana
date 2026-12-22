@@ -702,6 +702,79 @@
     /*=============================================
 	=       Hero Animated Title Rotator           =
     =============================================*/
+    // The hero figure: the stack tiles orbiting the mark. The drift itself is
+    // CSS (hero-orbit.scss), so the figure is correct and already moving with
+    // no JS at all. This only adds the entrance and stops the loop whenever
+    // nobody can see it.
+    function heroOrbit() {
+        var orbit = document.querySelector('[data-hero-orbit]');
+        if (!orbit) return;
+
+        var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // A loop nobody is looking at is wasted battery: hold it when the hero
+        // is scrolled away and when the tab goes to the background. .is-held
+        // pauses the rings and the counter-rotations on the same frame, so
+        // they resume still aligned.
+        function hold(on) {
+            orbit.classList.toggle('is-held', !!on);
+        }
+
+        if ('IntersectionObserver' in window) {
+            new IntersectionObserver(
+                function (entries) {
+                    hold(!entries[0].isIntersecting);
+                },
+                { threshold: 0 },
+            ).observe(orbit);
+        }
+        document.addEventListener('visibilitychange', function () {
+            if (document.hidden) hold(true);
+        });
+
+        // Everything above is the real behaviour. The entrance below is the
+        // flourish, so it is skipped entirely when the library is missing, the
+        // visitor asked for less movement, or the page opened in a background
+        // tab: the CSS end state is already what the page renders, and a tween
+        // that starts from opacity 0 must never be the thing standing between
+        // a visitor and the content. A hidden tab gets no rAF, so the timeline
+        // would stall with all seven tiles invisible.
+        if (reduced || typeof gsap === 'undefined' || document.hidden) return;
+
+        var rings = orbit.querySelector('.hero-orbit__rings');
+        var tl = gsap.timeline({ delay: 0.15 });
+
+        // Same guarantee for a tab hidden part-way through: if the timeline is
+        // not done when it should be, snap it to the end rather than leave the
+        // stack half arrived.
+        var safety = setTimeout(function () {
+            if (tl.progress() < 1) tl.progress(1);
+        }, 3500);
+        tl.eventCallback('onComplete', function () {
+            clearTimeout(safety);
+        });
+
+        tl.from(orbit.querySelector('.hero-orbit__core'), {
+            scale: 0.55,
+            opacity: 0,
+            duration: 0.55,
+            ease: 'expo.out',
+        })
+            // Scaling the wrapper carries every tile out of the core along its
+            // own radius, which is the one authored moment here.
+            .from(rings, { scale: 0.42, duration: 1.05, ease: 'expo.out' }, '-=0.35')
+            .from(
+                orbit.querySelectorAll('.hero-orbit__face'),
+                { opacity: 0, duration: 0.45, stagger: 0.055, ease: 'power2.out' },
+                '-=0.95',
+            )
+            .from(
+                orbit.querySelectorAll('.hero-orbit__path'),
+                { opacity: 0, scale: 0.9, duration: 0.8, stagger: 0.1, ease: 'expo.out' },
+                '-=1',
+            );
+    }
+
     function heroTitleRotator() {
         var $rotator = $('.hero-rotator-text');
         if (!$rotator.length) return;
@@ -817,6 +890,7 @@
         imageSkeleton();
         dataBackground();
         heroTitleRotator();
+        heroOrbit();
         progressPageLoad();
         offcanvasMenu();
         aosAnimation();
