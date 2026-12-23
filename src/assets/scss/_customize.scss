@@ -1238,6 +1238,13 @@ textarea.form-control {
     line-height: 1.4;
     color: var(--tc-neutral-300);
 }
+// The template forces every <p> to 14px !important below 768px, which put
+// this line at the size of the copy under it instead of a step above.
+@media (max-width: 767.98px) {
+    .hero-building {
+        font-size: 1.0625rem !important;
+    }
+}
 .hero-building__word {
     display: inline-block;
     font-weight: 700;
