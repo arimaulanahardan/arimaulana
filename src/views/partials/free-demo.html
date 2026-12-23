@@ -1,0 +1,25 @@
+<!-- Free demo offer, on every page through the footer. freeDemo() in
+     main.js opens it once per visitor, after they scroll past the first
+     screen or stay 25 seconds; add ?free-demo to a URL to open it at once.
+     Both links carry the same short brief so it arrives already structured,
+     and its last line says where the message came from. -->
+<dialog class="free-demo" id="free-demo" aria-labelledby="free-demo-title" aria-describedby="free-demo-body">
+    <!-- The dialog itself has no padding, so a click that lands on it rather
+         than on this card is a click on the backdrop. -->
+    <div class="free-demo__card">
+        <button type="button" class="free-demo__close" data-free-demo-close aria-label="Close">
+            <i class="ri-close-line" aria-hidden="true"></i>
+        </button>
+        <p class="free-demo__eyebrow">Free demo</p>
+        <h2 class="free-demo__title" id="free-demo-title">See it working before you pay for anything</h2>
+        <p class="free-demo__body" id="free-demo-body">Tell me what you need: a website, an app, an AI tool. I'll send back a working demo of the core of it, built for your brand, as a live link.</p>
+        <div class="free-demo__actions">
+            <a class="btn btn-gradient free-demo__cta" href="https://wa.me/6281228512171?text=Hi%20Ari%2C%20I%27d%20like%20the%20free%20demo.%0A%0ABusiness%3A%0AWhat%20I%20need%20%28website%2C%20app%2C%20AI%20tool%2C%20other%29%3A%0AWho%20it%27s%20for%3A%0AAnything%20I%20like%20for%20reference%20%28optional%29%3A%0A%0A%28sent%20from%20the%20free%20demo%20popup%29" target="_blank" rel="noopener noreferrer" data-free-demo-go>
+                <i class="ri-whatsapp-line me-2" aria-hidden="true"></i>
+                Send my brief on WhatsApp
+            </a>
+            <a class="free-demo__alt" href="mailto:arimaulanahardan@gmail.com?subject=Free%20demo%20request&amp;body=Hi%20Ari%2C%20I%27d%20like%20the%20free%20demo.%0A%0ABusiness%3A%0AWhat%20I%20need%20%28website%2C%20app%2C%20AI%20tool%2C%20other%29%3A%0AWho%20it%27s%20for%3A%0AAnything%20I%20like%20for%20reference%20%28optional%29%3A%0A%0A%28sent%20from%20the%20free%20demo%20popup%29" data-free-demo-go>or email it</a>
+        </div>
+        <button type="button" class="free-demo__later" data-free-demo-close>Maybe later</button>
+    </div>
+</dialog>

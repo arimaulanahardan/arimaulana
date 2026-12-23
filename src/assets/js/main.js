@@ -951,6 +951,95 @@
             }, 350);
         }, 2600);
     }
+    // The free demo offer (partials/free-demo.html). It never meets a visitor
+    // at the door: it waits until they scroll past the first screen or stay
+    // 25 seconds, shows once, and then stays away for 30 days. On a phone it
+    // opens without a backdrop as a card at the bottom, because a mobile popup
+    // that covers the page is what Google counts as intrusive. ?free-demo in
+    // the URL opens it straight away, for checking it.
+    function freeDemo() {
+        var dialog = document.getElementById('free-demo');
+        if (!dialog || typeof dialog.showModal !== 'function') return;
+
+        var KEY = 'freeDemoSeen';
+        var forced = /[?&]free-demo(?:[=&]|$)/.test(window.location.search);
+
+        if (!forced) {
+            try {
+                var seen = parseInt(localStorage.getItem(KEY), 10);
+                if (seen && Date.now() - seen < 30 * 24 * 60 * 60 * 1000) return;
+            } catch (e) {
+                // Storage blocked: it shows on this visit and may show again.
+            }
+        }
+
+        var phone = window.matchMedia('(max-width: 767.98px)');
+        var timer = null;
+        var shown = false;
+
+        function open() {
+            if (shown || dialog.open) return;
+            // A visitor in the menu or another dialog is busy; the next
+            // trigger gets another chance.
+            if (document.querySelector('dialog[open], .offCanvas__info.active, .mobile-header-active.sidebar-visible')) return;
+            shown = true;
+            stop();
+            // Counted when it is seen, not when it is closed: leaving the
+            // page with it open should not bring it back on the next one.
+            try {
+                localStorage.setItem(KEY, String(Date.now()));
+            } catch (e) {}
+            document.body.classList.add('free-demo-open');
+            if (phone.matches) dialog.show();
+            else dialog.showModal();
+        }
+
+        function onScroll() {
+            if (window.scrollY > window.innerHeight * 0.9) open();
+        }
+
+        function onTimer() {
+            if (!document.hidden) return open();
+            // Twenty five seconds in a background tab is not twenty five
+            // seconds of reading: wait for the visitor to come back.
+            document.addEventListener('visibilitychange', function back() {
+                if (document.hidden) return;
+                document.removeEventListener('visibilitychange', back);
+                open();
+            });
+        }
+
+        function stop() {
+            clearTimeout(timer);
+            window.removeEventListener('scroll', onScroll);
+        }
+
+        dialog.addEventListener('close', function () {
+            document.body.classList.remove('free-demo-open');
+        });
+
+        dialog.addEventListener('click', function (event) {
+            // The dialog has no padding of its own, so a click that lands on
+            // it rather than inside the card is a click on the backdrop.
+            if (event.target === dialog || event.target.closest('[data-free-demo-close]')) {
+                dialog.close();
+            } else if (event.target.closest('[data-free-demo-go]')) {
+                // Let the link open WhatsApp or the mail app first.
+                setTimeout(function () {
+                    dialog.close();
+                }, 0);
+            }
+        });
+
+        // Esc closes a modal dialog by itself; the phone card is not modal.
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && dialog.open) dialog.close();
+        });
+
+        if (forced) return open();
+        window.addEventListener('scroll', onScroll, { passive: true });
+        timer = setTimeout(onTimer, 25000);
+    }
     /*=============================================
 	=           Image Skeleton       =
     =============================================*/
@@ -988,6 +1077,7 @@
         imageSkeleton();
         dataBackground();
         heroBuilding();
+        freeDemo();
         heroOrbit();
         progressPageLoad();
         offcanvasMenu();

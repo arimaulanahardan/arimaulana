@@ -1,0 +1,223 @@
+// The free demo offer (partials/free-demo.html, freeDemo() in main.js).
+//
+// On a wide screen it opens as a modal in the middle of the page. On a phone
+// it opens without a backdrop as a card pinned to the bottom, and the page
+// behind it keeps scrolling and taking taps: a mobile popup that covers the
+// content is what Google counts as intrusive, and the visitor came for the
+// page, not for this.
+
+.free-demo {
+    // The card carries every visual; the dialog element is only the frame,
+    // so a click on it rather than on the card means "outside".
+    padding: 0;
+    border: 0;
+    background: transparent;
+    width: min(440px, calc(100vw - 32px));
+    max-width: none;
+    max-height: calc(100dvh - 32px);
+    overflow: visible;
+    color: var(--tc-neutral-0);
+
+    &::backdrop {
+        background: rgba(18, 14, 38, 0.55);
+    }
+
+    &__card {
+        position: relative;
+        padding: 36px 32px 24px;
+        border-radius: 24px;
+        background: var(--tc-neutral-1000);
+        // Elevation is declared once: the shadow on the light theme, a
+        // hairline on the dark one (below), never both.
+        border: 0;
+        box-shadow: 0 24px 60px rgba(25, 16, 70, 0.28);
+        max-height: inherit;
+        overflow-y: auto;
+    }
+
+    &__close {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        border: 0;
+        border-radius: 50%;
+        background: transparent;
+        color: var(--tc-neutral-300);
+        font-size: 1.25rem;
+        transition: background-color 0.2s ease, color 0.2s ease;
+
+        &:hover,
+        &:focus-visible {
+            background: var(--tc-neutral-900);
+            color: var(--tc-neutral-0);
+        }
+    }
+
+    &__eyebrow {
+        display: inline-block;
+        margin: 0 0 14px;
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: rgba(110, 78, 242, 0.12);
+        color: var(--tc-theme-primary-1);
+        font-size: 0.8125rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+    }
+
+    &__title {
+        margin: 0 0 12px;
+        font-size: 1.75rem;
+        line-height: 1.2;
+        font-weight: 700;
+        color: var(--tc-neutral-0);
+        text-wrap: balance;
+    }
+
+    &__body {
+        margin: 0 0 24px;
+        font-size: 1rem;
+        line-height: 1.6;
+        color: var(--tc-neutral-300);
+    }
+
+    &__actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px 18px;
+    }
+
+    &__alt {
+        font-weight: 600;
+        color: var(--tc-neutral-0);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        text-decoration-color: var(--tc-neutral-800);
+
+        &:hover,
+        &:focus-visible {
+            color: var(--tc-theme-primary-1);
+            text-decoration-color: currentColor;
+        }
+    }
+
+    &__later {
+        display: block;
+        margin: 18px 0 0;
+        padding: 4px 0;
+        border: 0;
+        background: transparent;
+        color: var(--tc-neutral-300);
+        font-size: 0.875rem;
+
+        &:hover,
+        &:focus-visible {
+            color: var(--tc-neutral-0);
+        }
+    }
+
+    // Entrance. Browsers without @starting-style just show it, which is fine.
+    &[open] {
+        opacity: 1;
+        transform: none;
+        transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+
+        @starting-style {
+            opacity: 0;
+            transform: translateY(16px);
+        }
+    }
+}
+
+// The phone card. show() rather than showModal() puts it in the page instead
+// of the top layer, so it needs its own fixed position and a z-index above
+// the scroll-to-top button (1010), which is hidden while the card is up.
+@media (max-width: 767.98px) {
+    .free-demo {
+        position: fixed;
+        inset: auto 16px 16px;
+        width: auto;
+        margin: 0;
+        z-index: 1020;
+
+        &__card {
+            padding: 24px 20px 16px;
+            border-radius: 20px;
+        }
+
+        &__eyebrow {
+            margin-bottom: 10px;
+        }
+
+        &__title {
+            font-size: 1.3125rem;
+            padding-right: 28px;
+        }
+
+        &__body {
+            margin-bottom: 16px;
+            font-size: 0.9375rem;
+            line-height: 1.5;
+        }
+
+        &__cta {
+            width: 100%;
+            justify-content: center;
+        }
+
+        // Shares the last row with "or email it" instead of taking one of its
+        // own: on a phone every line of this card is a line of page hidden.
+        &__later {
+            position: absolute;
+            right: 20px;
+            bottom: 14px;
+            margin: 0;
+        }
+    }
+
+    body.free-demo-open .btn-scroll-top {
+        visibility: hidden !important;
+        opacity: 0 !important;
+    }
+}
+
+// The page is #1f1f24 in the dark theme, so the card lifts onto the raised
+// surface, and the shared hairline token (#24242d) is too close to either to
+// read as an edge.
+[data-bs-theme='dark'] .free-demo {
+    &::backdrop {
+        background: rgba(6, 5, 12, 0.7);
+    }
+
+    .free-demo__card {
+        background: var(--tc-neutral-900);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: none;
+    }
+
+    .free-demo__close:hover,
+    .free-demo__close:focus-visible {
+        background: rgba(255, 255, 255, 0.08);
+    }
+
+    .free-demo__eyebrow {
+        background: rgba(140, 113, 255, 0.18);
+        color: #a38bff;
+    }
+
+    .free-demo__alt {
+        text-decoration-color: rgba(255, 255, 255, 0.3);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .free-demo[open] {
+        transition: none;
+    }
+}
