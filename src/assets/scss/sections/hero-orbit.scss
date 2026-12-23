@@ -119,6 +119,10 @@
         padding: 0;
         list-style: none;
         transform-origin: 50% 50%;
+        // Both rings are full-size squares, not circles, so the inner one sits
+        // on top of the whole figure and swallowed every hover meant for an
+        // outer tile. Only the tiles themselves take the pointer.
+        pointer-events: none;
         animation-timing-function: linear;
         animation-iteration-count: infinite;
 
@@ -217,6 +221,7 @@
         position: relative;
         display: block;
         outline: none;
+        pointer-events: auto;
     }
 
     // The drift only ever stops when nobody can see it: scrolled out of view
