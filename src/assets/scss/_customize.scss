@@ -335,6 +335,16 @@
 // masonry end
 // hero
 .section-hero-1 {
+    // The template's pt-200 assumed a transparent navbar floating over the
+    // hero. Here the navbar is sticky and takes its own 80px, so all 200px
+    // were empty space, and at 1366x768 they pushed the first button below
+    // the fold.
+    padding-top: 112px;
+
+    @media (max-width: 575.98px) {
+        padding-top: 56px;
+    }
+
     // "Or hire me on" links: same tile as the tool logos above, widened to
     // fit a wordmark and kept at the tiles' 3.5rem height.
     .hire-platform {
