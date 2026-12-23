@@ -911,83 +911,45 @@
             );
     }
 
-    function heroTitleRotator() {
-        var $rotator = $('.hero-rotator-text');
-        if (!$rotator.length) return;
+    // Swaps the word in "Building ___" under the hero title. The line keeps
+    // its height, so a fade out and a fade in are the whole animation; the
+    // h1 above it no longer moves at all. Keep the list in step with the
+    // visually hidden text in hero-1.html.
+    function heroBuilding() {
+        var word = document.querySelector('[data-hero-building]');
+        if (!word) return;
 
-        var $h1 = $rotator.closest('h1');
-        var titles = [
-            'AI Product Engineer',
-            'Full-Stack Engineer',
-            'Product Builder',
-        ];
-        var currentIndex = 0;
-        var intervalTime = 3200;
-        var EASE = 'cubic-bezier(0.25, 1, 0.5, 1)';
+        var words = ['AI agents', 'internal tools', 'web apps', 'automations'];
 
-        // Measures how tall the h1 would be with a different rotating title
-        function measureTargetHeight(newTitle) {
-            var clone = $h1.clone();
-            clone.find('.hero-rotator-text').text(newTitle);
-            clone.css({ position: 'absolute', visibility: 'hidden', height: 'auto', width: $h1.width() + 'px' });
-            $('body').append(clone);
-            var h = clone.outerHeight();
-            clone.remove();
-            return h;
+        // Reduced motion gets the whole list as plain text instead of a
+        // word that changes on its own, and the hidden copy goes so a screen
+        // reader does not hear it twice.
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            var hidden = word.nextElementSibling;
+            if (hidden && hidden.classList.contains('visually-hidden')) hidden.remove();
+            word.textContent = words.slice(0, -1).join(', ') + ' and ' + words[words.length - 1];
+            return;
         }
 
+        var i = 0;
         setInterval(function () {
-            var targetH = measureTargetHeight(titles[(currentIndex + 1) % titles.length]);
-            var $purple = $h1.children('.text-primary');
-
-            $rotator.addClass('fade-out');
-
+            // Timers still fire in a background tab; nobody is reading it.
+            if (document.hidden) return;
+            word.classList.add('is-leaving');
             setTimeout(function () {
-                var fromTop = Math.round($purple[0].getBoundingClientRect().top);
-                var fromH = Math.round($h1[0].offsetHeight);
-
-                currentIndex = (currentIndex + 1) % titles.length;
-                $rotator.text(titles[currentIndex]);
-
-                // FLIP via class-driven transitions: the purple block jumps to
-                // its new natural position on swap, so hero-flip-setup offsets
-                // it back to where it was, then hero-flip-run glides it to
-                // zero together with the h1 height tween (which drives
-                // everything below) — everything slides instead of teleporting
-                var toTop = Math.round($purple[0].getBoundingClientRect().top);
-                var delta = fromTop - toTop;
-
-                if (delta !== 0) {
-                    var toH = Math.round(targetH);
-                    var $h1Style = {
-                        height: fromH + 'px',
-                        overflow: 'hidden',
-                    };
-                    $h1.css('--hero-flip-delta', delta + 'px');
-                    $h1.addClass('hero-flip-setup');
-                    $h1.css($h1Style);
-                    $h1[0].offsetHeight;
-                    $h1.removeClass('hero-flip-setup').addClass('hero-flip-run');
-                    $h1.css({ transition: 'height 0.45s ' + EASE, height: toH + 'px' });
-                }
-
-                $rotator.removeClass('fade-out').addClass('fade-prep');
-
-                // Smooth transition without forced layout reflow
+                i = (i + 1) % words.length;
+                word.textContent = words[i];
+                word.classList.remove('is-leaving');
+                word.classList.add('is-entering');
+                // First frame commits the start offset with transitions off,
+                // the second lets the word glide up into place.
                 requestAnimationFrame(function () {
                     requestAnimationFrame(function () {
-                        $rotator.removeClass('fade-prep');
+                        word.classList.remove('is-entering');
                     });
                 });
-
-                if (delta !== 0) {
-                    setTimeout(function () {
-                        $h1.removeClass('hero-flip-run');
-                        $h1.css({ height: '', overflow: '', transition: '' });
-                    }, 480);
-                }
-            }, 450);
-        }, intervalTime);
+            }, 350);
+        }, 2600);
     }
     /*=============================================
 	=           Image Skeleton       =
@@ -1025,7 +987,7 @@
         preloader();
         imageSkeleton();
         dataBackground();
-        heroTitleRotator();
+        heroBuilding();
         heroOrbit();
         progressPageLoad();
         offcanvasMenu();

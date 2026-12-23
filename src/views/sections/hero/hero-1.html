@@ -2,18 +2,29 @@
 <section class="section-hero-1 position-relative pt-200 pb-120 overflow-hidden">
     <div class="container position-relative z-3">
         <!-- gy only: a horizontal gutter here narrows the copy column enough
-             to break "Full-Stack Engineer" onto two lines at 1440. -->
+             to break "AI Product Engineer" onto two lines. The copy takes 7 of
+             12 for the same reason; the orbit is sized to fit the other 5. -->
         <div class="row align-items-center gy-5">
-            <div class="col-lg-6 col-md-12">
+            <div class="col-lg-7 col-md-12">
                 <span class="hero-intro">
                     <img class="hero-intro__avatar" src="assets/imgs/hero/hero-1/avatar.webp" alt="" width="40" height="40" fetchpriority="high" decoding="async" />
                     <span class="text-dark">Hi, I'm Ari Maulana</span>
                 </span>
+                <!-- The h1 states one thing and stops moving. Three job titles
+                     taking turns here read as someone who has not picked a
+                     lane, and the orbit on the right already carries the
+                     motion this section needs. -->
                 <h1 class="ds-2 mb-3">
-                    <span class="d-block"><span class="hero-rotator-text">AI Product Engineer</span></span>
+                    <span class="d-block">AI Product Engineer</span>
                     <span class="d-block text-primary">for Early Stage Founders</span>
                 </h1>
-                <p class="text-300 mb-6">I ship AI-powered products for early-stage founders. Fast enough to move like a solo builder, reliable enough that your next hire won't have to rebuild it.</p>
+                <!-- What rotates is the work, not the person. The full list is
+                     in the DOM for a screen reader, which would otherwise get
+                     whichever single word happened to be on screen. -->
+                <p class="hero-building mb-3">
+                    Building <span class="hero-building__word" data-hero-building>AI agents</span><span class="visually-hidden">, internal tools, web apps and automations</span>
+                </p>
+                <p class="text-300 mb-6">Fast enough to move like a solo builder, reliable enough that your next hire won't have to rebuild it.</p>
                 <a href="https://drive.google.com/file/d/1CI4arw43qIe0Hqihp77Od15QqGBKSMj7/view?usp=drive_link" target="_blank" class="btn btn-gradient me-2 mb-2 mb-sm-0">
                     Download Resume
                     <i class="ri-download-line ms-2"></i>
@@ -41,7 +52,7 @@
                  main.js only adds the entrance and holds it when offscreen.
                  Desktop only, by request: below 992px the hero is the copy and
                  the two buttons alone, and the stack is not shown at all. -->
-            <div class="col-lg-6 d-none d-lg-block">
+            <div class="col-lg-5 d-none d-lg-block">
                 <div class="hero-orbit" data-hero-orbit>
                     <div class="hero-orbit__path hero-orbit__path--outer" aria-hidden="true"></div>
                     <div class="hero-orbit__path hero-orbit__path--inner" aria-hidden="true"></div>

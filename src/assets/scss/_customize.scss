@@ -1218,44 +1218,37 @@ textarea.form-control {
     }
 }
 
-/* Hero Animated Title Rotator */
-.hero-rotator-text {
+/* Hero sub-line: what is being built rotates, the title above it does not.
+   One word swaps on a single line, so nothing below it moves; the rotator
+   that used to live in the h1 needed a FLIP tween only because the h1
+   itself changed height. heroBuilding() in main.js drives the classes. */
+.hero-building {
+    font-size: 1.25rem;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--tc-neutral-300);
+}
+.hero-building__word {
     display: inline-block;
-    opacity: 1;
-    transform: translateY(0);
+    font-weight: 700;
+    color: var(--tc-theme-primary-1);
     transition:
-        opacity 0.45s cubic-bezier(0.25, 1, 0.5, 1),
-        transform 0.45s cubic-bezier(0.25, 1, 0.5, 1);
-    will-change: opacity, transform;
-    /* Height shifts between 1-line and 2-line titles are animated
-       smoothly by heroTitleRotator (JS measures and tweens the h1) */
-    min-height: 1.15em;
-    vertical-align: top;
+        opacity 0.35s cubic-bezier(0.25, 1, 0.5, 1),
+        transform 0.35s cubic-bezier(0.25, 1, 0.5, 1);
 }
-/* Hero H1 is two stacked blocks: the rotating title line and a static
-   "for Early Stage Founders" line — see hero-1.html */
-.hero-rotator-text.fade-out {
+.hero-building__word.is-leaving {
     opacity: 0;
-    transform: translateY(-12px);
+    transform: translateY(-0.35em);
 }
-.hero-rotator-text.fade-prep {
+.hero-building__word.is-entering {
     opacity: 0;
-    transform: translateY(12px);
-    transition: none !important;
+    transform: translateY(0.35em);
+    transition: none;
 }
-/* FLIP glide, engaged by heroTitleRotator in main.js: when the rotating
-   title wraps to a different number of lines than the previous one, the
-   "for Early Stage Founders" block (h1 > .text-primary) glides into its
-   new position while the h1 height tweens, so the description and all
-   content below shift smoothly instead of teleporting.
-   --hero-flip-delta is set inline (px) by the JS before the class flips. */
-h1.hero-flip-setup .text-primary {
-    transform: translateY(var(--hero-flip-delta, 87px)) !important;
-    transition: none !important;
-}
-h1.hero-flip-run .text-primary {
-    transform: translateY(0) !important;
-    transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1) !important;
+@media (prefers-reduced-motion: reduce) {
+    .hero-building__word {
+        transition: none;
+    }
 }
 
 /* Case study architecture diagrams (work-*.html). The drawing has its own

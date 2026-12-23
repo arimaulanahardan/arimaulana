@@ -282,11 +282,22 @@
 }
 
 // This project writes plain media queries rather than Bootstrap's mixins.
-@media (max-width: 1199.98px) {
+// The figure lives in a 5 of 12 column, so each step keeps it inside that
+// column at the container width of its breakpoint (526px at xxl, 451px at
+// xl, 376px at lg, content box).
+@media (max-width: 1399.98px) {
     .hero-orbit {
         --orbit-size: 440px;
         --orbit-outer: 176px;
         --orbit-inner: 100px;
+    }
+}
+
+@media (max-width: 1199.98px) {
+    .hero-orbit {
+        --orbit-size: 370px;
+        --orbit-outer: 146px;
+        --orbit-inner: 84px;
     }
 }
 
