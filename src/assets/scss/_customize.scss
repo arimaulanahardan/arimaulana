@@ -335,16 +335,6 @@
 // masonry end
 // hero
 .section-hero-1 {
-    // The template's pt-200 assumed a transparent navbar floating over the
-    // hero. Here the navbar is sticky and takes its own 80px, so all 200px
-    // were empty space, and at 1366x768 they pushed the first button below
-    // the fold.
-    padding-top: 112px;
-
-    @media (max-width: 575.98px) {
-        padding-top: 56px;
-    }
-
     // "Or hire me on" links: same tile as the tool logos above, widened to
     // fit a wordmark and kept at the tiles' 3.5rem height.
     .hire-platform {
@@ -1362,5 +1352,21 @@ html {
     }
     .stack-dark {
         display: block;
+    }
+}
+
+/* The space under the navbar, on every page: the first section of each one
+   carries this class, so the distance from the navbar to the first thing a
+   visitor reads is set here and nowhere else. The template's own values
+   (120, 150, 200, 240px) assumed a transparent navbar floating over the
+   page; this navbar is sticky and already takes its 80px. Declared last in
+   this file so it wins over .section-padding and .section-404, which also
+   set a top padding; their bottom padding stays. */
+.page-top {
+    padding-top: 112px;
+}
+@media (max-width: 575.98px) {
+    .page-top {
+        padding-top: 56px;
     }
 }
